@@ -1,0 +1,914 @@
+[
+ {
+  "key": "Lección 1: Fundamentos del riesgo — Marco Normativo",
+  "concepts": [
+   [
+    "La Resolución SBS N° 383-2015 como contrato operativo",
+    "El Reglamento de Gestión de Riesgos aprobado por la Resolución SBS N° 383-2015 exige que las empresas del sistema financiero implementen un sistema integral de gestión de riesgos acorde con su tamaño, la naturaleza de sus operaciones y su complejidad [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El reglamento articula cinco procesos encadenados —identificar, medir, monitorear, controlar y reportar— que deben quedar documentados y ser auditables. Para una fintech en régimen de supervisión, cada proceso se materializa en artefactos concretos: inventario de riesgos, matriz de probabilidad e impacto, KRIs mensuales, planes de remediación y reportes periódicos ante la SBS.",
+    "La decisión de diseño relevante es la granularidad del inventario: un inventario grueso (10-15 categorías) facilita el reporte directivo pero esconde eventos; un inventario fino (80-120 eventos atómicos) soporta la remediación pero encarece el monitoreo. La práctica regulatoria peruana converge en 30-60 eventos atómicos mapeados a las categorías de la taxonomía SBS: fraude interno, fraude externo, riesgo legal y riesgo tecnológico.",
+    "En una billetera digital, «fraude externo en transferencias QR» se registra como evento atómico con categoría SBS «fraude externo», dueño de riesgo el gerente de operaciones, y KRI «tasa de reclamos por fraude por cada 10.000 transacciones»."
+   ],
+   [
+    "Ley N° 31143: autorización, registro y sandbox",
+    "La Ley N° 31143 regula los servicios financieros digitales y establece que las empresas que presten servicios financieros no regulados deben solicitar autorización de funcionamiento ante la SBS [https://www.sbs.gob.pe/normativas/ley-31143]. La ley distingue registro (inscripción administrativa para operar) de autorización (permiso para prestar el servicio regulado), y habilita un sandbox regulatorio para innovación financiera con supervisión acotada. El gobierno corporativo exigido define roles claros entre directorio, alta dirección y las tres líneas de defensa.",
+    "La tensión de diseño está entre velocidad de salida al mercado y categoría regulatoria: operar dentro del sandbox reduce exigencias iniciales de capital y reporte, pero limita el número de clientes y el perímetro de servicios. Operar con autorización plena amplía el negocio y multiplica las obligaciones de gestión de riesgos aplicables.",
+    "Una fintech de pagos que procesa 50.000 transacciones diarias debe solicitar autorización SBS y presentar reportes periódicos; una startup en sandbox limita su volumen y reporta hitos de riesgo reducidos."
+   ],
+   [
+    "Las tres líneas de defensa",
+    "El modelo de tres líneas de defensa distribuye la responsabilidad del riesgo: la primera línea (dueños del negocio) asume y controla el riesgo en la operación diaria; la segunda línea (cumplimiento y gestión de riesgos) diseña la política, mide y desafía; la tercera línea (auditoría interna) asegura de forma independiente. El directorio aprueba el apetito de riesgo y supervisa el sistema completo [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015].",
+    "El anti-patrón frecuente es una segunda línea que ejecuta controles de primera línea (por ejemplo, cumplimiento que aprueba transacciones uno a uno): concentra responsabilidad, elimina el desafío independiente y genera cuellos de botella de 3-5 días en picos operativos.",
+    "En un incidente de fraude interno, la primera línea detecta y contiene, la segunda línea cuantifica la pérdida con la taxonomía SBS y reporta, la tercera línea audita la efectividad del control y recomienda remediación al directorio."
+   ]
+  ],
+  "practical": [
+   "El siguiente procedimiento traduce el marco normativo en un inventario de obligaciones accionable con dueños y evidencia.",
+   [
+    "Extraer los artículos aplicables de la Resolución SBS N° 383-2015 y la Ley N° 31143 según la categoría de la fintech.",
+    "Registrar cada obligación con identificador estable, categoría de riesgo SBS, dueño (línea de defensa) y evidencia de cumplimiento.",
+    "Vincular cada obligación a un control operativo y a un KRI medible.",
+    "Programar la revisión trimestral del inventario con delta de cambios normativos."
+   ],
+   "# inventario-obligaciones.yaml (extracto)\n- id: OBL-383-001\n  fuente: \"Resolución SBS N° 383-2015, Capítulo II\"\n  obligacion: \"Sistema integral de gestión de riesgos acorde al tamaño y complejidad\"\n  categoria_sbs: \"transversal\"\n  dueno: \"Segunda línea — Oficial de Riesgos\"\n  control: \"POL-RIESGOS-01 v3 (aprobado por directorio)\"\n  kri: \"cobertura_de_riesgos_pct (meta >= 95)\"\n  evidencia: \"minuta_directorio_2026-03-12.pdf\"\n  revision: \"trimestral\"",
+   "yaml"
+  ],
+  "mistakes": [
+   [
+    "Checklist normativo estático",
+    "fintechs que certifican el cumplimiento una sola vez al registrar la obligación",
+    "obligaciones sin fecha de revisión ni dueño asignado en el inventario; KRIs desactualizados más de 90 días"
+   ],
+   [
+    "Confundir registro con autorización",
+    "startups que operan servicios regulados con solo el registro SBS vigente",
+    "matriz de servicios sin columna de categoría regulatoria; ausencia de expediente de autorización para servicios que la exigen"
+   ],
+   [
+    "Segunda línea que opera controles",
+    "equipos pequeños donde cumplimiento aprueba transacciones uno a uno",
+    "cola de aprobaciones manuales >48h; superposición de roles en la matriz RACI; auditoría recalifica el control como de primera línea"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana de billeteras que necesitaba cumplir con la SBS reestructuró su gobierno en 90 días: separó la aprobación operativa (primera línea) del diseño de límites (segunda línea), documentó su matriz de riesgos con 42 eventos atómicos y sometió el apetito a aprobación de directorio; la inspección SBS posterior no encontró hallazgos críticos.",
+  "mermaid": "graph TD\n  A[Directorio] -->|aprueba apetito| B[Sistema de gestión de riesgos]\n  B --> C[Primera línea: dueños del riesgo]\n  B --> D[Segunda línea: medición y desafío]\n  B --> E[Tercera línea: auditoría interna]\n  C --> F[Eventos y KRIs]\n  D --> F\n  E -->|asegura| B\n  F --> G[Reportes SBS]",
+  "exercise": [
+   "Inventario de obligaciones con dueños y evidencia",
+   [
+    "Selecciona 5 obligaciones de la Resolución SBS N° 383-2015 aplicables a una fintech de pagos.",
+    "Completa el esqueleto YAML adjunto con dueño, control, KRI y evidencia para cada una.",
+    "Verifica que cada KRI sea medible y tenga frecuencia definida.",
+    "Exporta el inventario y adjúntalo al expediente de cumplimiento."
+   ],
+   "# completa esta función: devuelve el KRI asociado a una obligación\ndef kri_de_obligacion(inventario: dict, obligacion_id: str) -> dict:\n    \"\"\"Devuelve {\"kri\": ..., \"frecuencia\": ...} o lanza ValueError si no existe.\"\"\"\n    # completar: buscar la obligación por id y devolver su KRI\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "Las 5 obligaciones tienen dueño de línea de defensa identificado y evidencia concreta.",
+   "Cada KRI es cuantitativo, con meta y frecuencia (por ejemplo, cobertura ≥ 95% mensual).",
+   "El esqueleto Python se ejecuta y devuelve el KRI correcto o lanza ValueError documentado.",
+   "El inventario resultante es auditable: cualquier revisor puede trazar obligación → control → evidencia."
+  ],
+  "takeaways": [
+   "La Resolución SBS N° 383-2015 se operationaliza como cadena identificar → medir → monitorear → controlar → reportar, con artefactos auditables por proceso.",
+   "La Ley N° 31143 separa registro de autorización y habilita sandbox: la categoría regulatoria elegida determina el perímetro de obligaciones.",
+   "Las tres líneas de defensa solo funcionan si la segunda línea desafía y no ejecuta controles de primera línea.",
+   "Un inventario de 30-60 eventos atómicos mapeados a la taxonomía SBS equilibra costo de monitoreo y capacidad de remediación."
+  ]
+ },
+ {
+  "key": "Lección 2: Aplicación práctica del riesgo — Marco Normativo",
+  "concepts": [
+   [
+    "Definición normativa de riesgo operacional",
+    "El riesgo operacional bajo la SBS incluye el riesgo de fraude interno y externo, el riesgo legal y el riesgo tecnológico [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La definición no es académica: determina qué eventos se registran, con qué categoría y qué obligación de reporte activan. Aplicarla exige un árbol de decisión que empiece por la intención del actor (fraude), pase por el origen (interno/externo) y termine en el efecto (pérdida financiera, sanción, interrupción del servicio).",
+    "El error de aplicación típico es registrar el síntoma (caída del servicio) y no el evento de riesgo (riesgo tecnológico por dependencia de un proveedor crítico). Cada evento debe conservar categoría SBS, pérdida estimada y enlace a la matriz de riesgos.",
+    "Un intento de fraude externo en pagos QR interoperables Yape-Plin se registra como «fraude externo», con pérdida evitada, monto intentado y control que lo detectó."
+   ],
+   [
+    "Registro de eventos con la taxonomía SBS",
+    "Las entidades supervisadas reportan eventos de pérdida operacional usando taxonomías estándar de la SBS [https://www.gob.pe/institucion/sbs/informes-publicaciones]. El registro mínimo incluye: identificador del evento, fecha de ocurrencia y de detección, categoría taxonómica, cuantificación de la pérdida (real o evitada), línea de negocio y estado de remediación.",
+    "La decisión de diseño es el umbral de registro: registrar todo genera ruido (cientos de eventos sin pérdida); registrar solo pérdidas deja fuera los near-miss que anticipan incidentes severos. La práctica converge en registrar near-miss con pérdida potencial > PEN 18.000 y todo evento con pérdida real > PEN 3.700.",
+    "Un ciberataque de phishing que no logró robar fondos se registra como near-miss con pérdida potencial estimada y control detectado: «autenticación multifactor»."
+   ],
+   [
+    "Transferencia de la norma al canal digital",
+    "Las empresas autorizadas deben cumplir las disposiciones de gestión de riesgos aplicables a su categoría [https://www.sbs.gob.pe/normativas/ley-31143]. La transferencia exige mapear cada obligación al canal digital: la obligación de reporte de eventos se convierte en telemetría de fraude en tiempo real; la de continuidad, en objetivos RTO/RPO de la plataforma de pagos.",
+    "El desfase aparece cuando el área legal mantiene el mapa de obligaciones en un documento y operaciones implementa controles sin trazabilidad bidireccional. La trazabilidad obligación → control → evidencia debe ser navegable en ambos sentidos.",
+    "La matriz de trazabilidad de una fintech enlaza la obligación de reporte trimestral con el job de exportación de eventos y el correo enviado al regulador, con hash SHA-256 del archivo entregado."
+   ]
+  ],
+  "practical": [
+   "El procedimiento aplica la definición normativa a un evento real y produce el registro completo con la taxonomía SBS.",
+   [
+    "Clasificar el evento con el árbol de decisión (intención → origen → efecto).",
+    "Cuantificar la pérdida real o evitada con soporte contable.",
+    "Completar el registro con categoría, línea de negocio y control detectado.",
+    "Enviar el registro al repositorio y encolar el reporte periódico."
+   ],
+   "# registro de evento de riesgo operacional (taxonomía SBS)\nevento = {\n  \"evento_id\": \"EVT-2026-00417\",\n  \"fecha_ocurrencia\": \"2026-11-02T14:31:00-05:00\",\n  \"fecha_deteccion\": \"2026-11-02T14:36:00-05:00\",\n  \"categoria_sbs\": \"fraude_externo\",\n  \"linea_negocio\": \"pagos_qr\",\n  \"perdida_real\": 0,\n  \"perdida_evitada\": 12500,\n  \"moneda\": \"PEN\",\n  \"control_detectado\": \"autenticacion_multifactor\",\n  \"estado_remuneracion\": \"no_aplica\",\n  \"evidencia\": [\"ticket_soc-2213\", \"log_mfa_2026-11-02.txt\"],\n}",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Registrar el síntoma y no el evento",
+    "mesas de ayuda que abren ticket técnico por la caída sin clasificar el riesgo tecnológico subyacente",
+    "eventos con categoría SBS vacía o «otros» > 10% del total; tickets cerrados sin registro de riesgo asociado"
+   ],
+   [
+    "Umbral de registro mal calibrado",
+    "fintechs que registran solo pérdidas reales y pierden los near-miss predictivos",
+    "correlación nula entre near-miss y eventos severos en la serie histórica; incidentes severos sin antecedentes registrados"
+   ],
+   [
+    "Doble registro del mismo evento",
+    "sistemas de ticketing y de riesgo que registran en paralelo sin idempotencia",
+    "eventos con misma fecha, monto y descripción con identificadores distintos; conteos inflados en el reporte SBS"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana que procesa pagos QR detectó un patrón de fraude externo que intentaba vaciar billeteras vía ingeniería social; el evento se registró como fraude externo con pérdida evitada de PEN 48.000, el control «autenticación multifactor» bloqueó 132 intentos y el caso alimentó el KRI mensual de intentos de fraude por cada 10.000 transacciones.",
+  "mermaid": "graph LR\n  A[Evento crudo] --> B{Intención?}\n  B -->|dolosa| C{Origen?}\n  C -->|externo| D[Fraude externo]\n  C -->|interno| E[Fraude interno]\n  B -->|falla| F[Riesgo tecnológico]\n  B -->|demanda| G[Riesgo legal]\n  D --> H[Registro SBS]\n  E --> H\n  F --> H\n  G --> H",
+  "exercise": [
+   "Clasificador de eventos con la taxonomía SBS",
+   [
+    "Lee los 6 eventos del enunciado.",
+    "Clasifica cada uno con el árbol de decisión.",
+    "Completa el esqueleto Python para clasificar automáticamente.",
+    "Verifica con los 2 eventos de control que la clasificación es correcta."
+   ],
+   "# completa esta función: clasifica un evento con la taxonomía SBS\ndef clasificar_evento(evento: dict) -> str:\n    \"\"\"Devuelve la categoría SBS ('fraude_externo' | 'fraude_interno' |\n    'riesgo_tecnologico' | 'riesgo_legal') según el árbol de decisión.\"\"\"\n    # completar: intención -> origen -> efecto\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "Los 6 eventos quedan clasificados con categoría SBS y justificación de una línea.",
+   "El árbol de decisión cubre los cuatro caminos (intención × origen × efecto) sin categorías «otras».",
+   "El esqueleto Python clasifica correctamente los 2 eventos de control.",
+   "El registro final incluye pérdida real, evitada y control detectado por evento."
+  ],
+  "takeaways": [
+   "La definición SBS de riesgo operacional es un árbol de decisión operativo: intención, origen y efecto determinan la categoría.",
+   "El umbral de registro (near-miss con potencial > PEN 18.000, pérdida real > PEN 3.700) equilibra señal y ruido.",
+   "La idempotencia del registro evita dobles conteos que contaminan el reporte al regulador.",
+   "La trazabilidad obligación → control → evidencia debe navegarse en ambos sentidos para sobrevivir una inspección."
+  ]
+ },
+ {
+  "key": "Lección 3: Análisis y medición del riesgo — Marco Normativo",
+  "concepts": [
+   [
+    "Matrices de calor: fortalezas y límites del enfoque cualitativo",
+    "La medición del riesgo operacional puede realizarse con enfoques cualitativos como matrices de calor [https://www.gob.pe/institucion/sbs/informes-publicaciones]. La matriz de calor califica cada evento en dos dimensiones —probabilidad (1-5) e impacto (1-5)— y colorea la celda resultante: verde (1-6), ámbar (8-12), rojo (15-25). Su fortaleza es la comunicabilidad directiva: un directorio lee una matriz 5×5 en segundos. Su límite es la equivalencia falsa: un evento P=5×I=3 (crónico y moderado) puntúa 15, igual que un evento P=3×I=5 (raro y severo), pero la remediación y el apetito de cada uno son opuestos.",
+    "La mitigación práctica es calificar con escalas anclas: la probabilidad 3 se define como «1-3 eventos por trimestre» y el impacto 3 como «pérdida PEN 37.000-185.000», eliminando la subjetividad del evaluador. El análisis de la matriz debe distinguir la diagonal alta-baja (eventos crónicos) de la baja-alta (eventos severos), porque el apetito del directorio suele ser asimétrico.",
+    "Una billetera digital marca «fraude externo crónico» en P=5×I=2 (ámbar, 10) y «compromiso de credenciales masivo» en P=2×I=5 (rojo, 10): mismo puntaje, presupuestos de remediación radicalmente distintos."
+   ],
+   [
+    "Escenarios de pérdida: el enfoque cuantitativo",
+    "Los enfoques cuantitativos como escenarios de pérdida trascienden la matriz cualitativa [https://www.gob.pe/institucion/sbs/informes-publicaciones]. Un escenario de pérdida severa documenta: evento desencadenante, supuesto de severidad (pérdida estimada en percentil 95), frecuencia anual estimada y exposición agregada. Frente a la matriz, el escenario fuerza a explicitar los supuestos numéricos y permite comparar la exposición contra el capital y el apetito aprobado.",
+    "La decisión de diseño es la profundidad del análisis: un tablero con 15-20 escenarios calibrados por año es sostenible para un equipo de 3-5 personas; una biblioteca de 100+ escenarios sin recalibración anual se convierte en ficción documental. La recalibración usa la serie histórica de eventos registrados: si el escenario «phishing masivo» estimaba 50 eventos/año y ocurrieron 210, el supuesto de frecuencia quedó desactualizado.",
+    "El escenario «indisponibilidad del switch de pagos 4 horas» documenta severidad P95 de PEN 220.000 por compensaciones y frecuencia 0.25/año; la exposición anual esperada es PEN 55.000, que el comité compara contra el deducible del seguro cibernético."
+   ],
+   [
+    "Selección del enfoque según madurez y obligación regulatoria",
+    "El reglamento exige identificar, medir, monitorear, controlar y reportar los riesgos, sin imponer un método único [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La selección depende de la madurez de los datos: con menos de 2 años de serie histórica de eventos, la matriz ancla es honesta y el escenario cuantitativo es especulación; con 3+ años y 200+ eventos registrados, la matriz sin escenarios subestima la severa cola.",
+    "La integración regulatoria exige que ambos enfoques alimenten el MISMO inventario: cada evento de la matriz puede tener escenarios asociados, y cada escenario calibrado referencia los eventos históricos que lo sustentan. Mantener «la matriz del cumplimiento» y «los escenarios de riesgo» en documentos separados garantiza contradicciones ante la inspección.",
+    "Una fintech con 14 meses de operación presenta matriz ancla + 3 escenarios piloto; a los 3 años, la matriz se conserva para el directorio y los 18 escenarios recalibrados soportan el límite de apetito cuantitativo."
+   ]
+  ],
+  "practical": [
+   "El siguiente análisis compara ambos enfoques sobre el mismo inventario y produce la recomendación de uso combinado.",
+   [
+    "Construir la matriz de calor con escalas anclas para los 12 eventos principales del inventario.",
+    "Documentar 3 escenarios de pérdida severa con supuestos de frecuencia y severidad P95.",
+    "Cruzar la exposición cuantitativa contra el apetito de riesgo aprobado.",
+    "Redactar la recomendación de enfoque por segmento de riesgo (crónico vs severo)."
+   ],
+   "# comparacion de enfoques (extracto)\nmatriz = {\n  \"fraude_externo_cronico\": {\"probabilidad\": 5, \"impacto\": 2},   # 10 ambar\n  \"compromiso_credenciales\": {\"probabilidad\": 2, \"impacto\": 5}, # 10 ambar (severo!)\n}\n escenario_switch = {\n  \"evento\": \"indisponibilidad_switch_pagos_4h\",\n  \"severidad_p95_pen\": 220_000,\n  \"frecuencia_anual\": 0.25,\n  \"exposicion_esperada_pen\": 55_000,   # severidad * frecuencia\n  \"vs_apetito\": \"dentro\",             # completa: 'dentro' | 'excedido'\n}",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Equivalentismo del producto P×I",
+    "comités que priorizan solo por el puntaje 1-25",
+    "eventos crónicos y severos con igual puntaje y presupuestos idénticos; apetito simétrico documentado para riesgos asimétricos"
+   ],
+   [
+    "Escenarios sin recalibración anual",
+    "bibliotecas de escenarios construidas una vez y nunca actualizadas",
+    "supuestos de frecuencia que difieren >2x de la serie histórica registrada; escenarios sin fuente de datos citada"
+   ],
+   [
+    "Matriz y escenarios en documentos separados",
+    "áreas de cumplimiento y riesgo que mantienen artefactos paralelos",
+    "inventario de eventos sin enlace a escenarios; contradicciones de calificación entre matriz y escenario para el mismo evento"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana de créditos digitales descubrió en una inspección que su matriz calificaba «fraude en originación» en ámbar mientras su escenario cuantitativo estimaba una exposición anual de PEN 340.000, superior al apetito aprobado; la SBS requirió unificar ambos artefactos en un solo inventario con trazabilidad bidireccional y recalibración semestral.",
+  "mermaid": "graph TB\n  A[Inventario de eventos] --> B{Serie histórica?}\n  B -->|< 2 años| C[Matriz de calor con anclas]\n  B -->|>= 3 años| D[Escenarios de pérdida P95]\n  C --> E[Reporte directivo]\n  D --> F[Límite de apetito cuantitativo]\n  E --> G[Revisión anual conjunta]\n  F --> G",
+  "exercise": [
+   "Comparación matriz vs escenarios sobre el mismo inventario",
+   [
+    "Califica los 12 eventos con escalas anclas en la matriz.",
+    "Documenta 3 escenarios de pérdida severa con supuestos explícitos.",
+    "Calcula la exposición esperada y compárala contra el apetito.",
+    "Completa el esqueleto Python que decide el enfoque por segmento."
+   ],
+   "# completa esta función: recomienda el enfoque según el tipo de evento\ndef enfoque_recomendado(evento: dict) -> str:\n    \"\"\"Devuelve 'matriz_ancla' para eventos crónicos (P>=4) y\n    'escenario_p95' para eventos severos (I>=4). Ambos: 'combinado'.\"\"\"\n    # completar: usar probabilidad e impacto del evento\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "Los 12 eventos tienen calificación con anclas y no con juicio libre.",
+   "Los 3 escenarios citan fuente de datos y supuesto de frecuencia verificable.",
+   "El cálculo de exposición usa severidad × frecuencia y se compara contra el apetito documentado.",
+   "El esqueleto Python distingue crónico, severo y combinado correctamente."
+  ],
+  "takeaways": [
+   "La matriz de calor comunica; el escenario de pérdida cuantifica: ninguno sustituye al otro.",
+   "Las escalas anclas eliminan la subjetividad y la falsa equivalencia del producto P×I.",
+   "La selección de enfoque depende de la serie histórica: <2 años matriz ancla; 3+ años escenarios obligatorios para la cola severa.",
+   "Matriz y escenarios deben vivir en el mismo inventario con trazabilidad bidireccional."
+  ]
+ },
+ {
+  "key": "Lección 4: Evaluación integradora del riesgo — Marco Normativo",
+  "concepts": [
+   [
+    "El régimen sancionador: multas, remediación y cancelación",
+    "Las sanciones por incumplimiento incluyen multas e incluso la cancelación de la autorización [https://www.sbs.gob.pe/normativas/ley-31143]. La potestad sancionadora de la SBS se ejerce por etapas: requerimiento de remediación con plazo, multa proporcional a la gravedad e ingresos, medida correctiva (suspensión de operaciones específicas) y, en el extremo, cancelación de la autorización de funcionamiento. Cada etapa genera expediente público que afecta la reputación y la relación con inversionistas.",
+    "La evaluación de una organización sobre su propia exposición al régimen sancionador no es un ejercicio jurídico abstracto: se mide con el inventario de brechas abiertas, su antigüedad y su severidad. Una brecha crítica con más de 180 días sin plan de remediación documentado es el patrón típico que escala un requerimiento a multa.",
+    "Una fintech con 3 brechas críticas abiertas >90 días y sin plan documentado estima su exposición sancionadora como «alta»; tras cerrar 2 y documentar el plan de la tercera con hitos trimestrales, la exposición baja a «media»."
+   ],
+   [
+    "Cultura de riesgo: el factor crítico",
+    "La cultura de riesgo es un factor crítico para la eficacia del sistema de gestión [https://www.gob.pe/institucion/sbs/informes-publicaciones]. La cultura se manifiesta en conductas observables: velocidad de escalado de incidentes (minutos vs días), honestidad del reporte de near-miss (subreporte o no), presupuesto asignado a remediación (2% vs 10% de TI) y consecuencias efectivas ante incidentes evitables. La capacitación continua del personal reduce los eventos de fraude interno.",
+    "El error de evaluación clásico es medir la cultura con encuestas de percepción (que miden cortesía) en lugar de conductas: la métrica honesta es la tasa de near-miss reportados por colaborador y el tiempo medio de escalado. Un equipo que reporta 10 near-miss por colaborador al año con escalado <2 horas tiene mejor cultura que uno con 0.3 y escalado semanal.",
+    "El tablero cultural de una fintech muestra: near-miss/colaborador/año = 8.4, escalado medio 47 minutos, rotación del área de riesgo 6% anual; el comité lo revisa junto a los KRIs técnicos."
+   ],
+   [
+    "Evaluación integradora del programa",
+    "La SBS puede solicitar la remediación de las brechas detectadas en las inspecciones [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La evaluación integradora del programa sintetiza cinco dimensiones: cumplimiento documental (obligaciones con evidencia), calidad de medición (matriz + escenarios actualizados), gobierno (apetito aprobado y revisado), cultura (conductas observables) y preparación para inspección (expediente navegable). Cada dimensión se califica y el conjunto determina la «preparación global».",
+    "La trampa de la evaluación integradora es el promedio plano: un programa con 4 dimensiones «alta» y documentación crítica vencida no es «media-alto»; la dimensión documental es bloqueante. La calificación correcta usa mínimo por bloques: documental y gobierno son puertas obligatorias antes de promediar medición y cultura.",
+    "El expediente de una fintech lista 38 obligaciones, 36 con evidencia vigente, 2 en plan con hitos: la puerta documental pasa; medición «alta», cultura «media-alta» → preparación global «alta con reservas documentadas»."
+   ]
+  ],
+  "practical": [
+   "El procedimiento evalúa las cinco dimensiones del programa y produce la calificación de preparación global con mínimos bloqueantes.",
+   [
+    "Verificar el cumplimiento documental: obligaciones con evidencia vigente o plan con hitos.",
+    "Calificar la medición: matriz recalibrada y escenarios con fuente de datos.",
+    "Calificar gobierno (apetito aprobado y revisado en los últimos 12 meses) y cultura (near-miss/colaborador, escalado).",
+    "Aplicar mínimos bloqueantes y emitir la preparación global con reservas explícitas."
+   ],
+   "# evaluacion integradora con minimos bloqueantes\ndimensiones = {\n  \"documental\": {\"ok\": 36, \"total\": 38, \"plan_con_hitos\": 2},\n  \"medicion\": \"alta\",\n  \"gobierno\": \"alta\",          # apetito aprobado 2026-02, revision vigente\n  \"cultura\": {\"near_miss_por_colab\": 8.4, \"escalado_min\": 47},\n  \"inspeccion\": \"expediente_navegable\",\n}\n# completa: puerta documental (>=95% ok o plan) antes de promediar",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Promedio plano de dimensiones",
+    "comités que promedian 4 altas con 1 crítica vencida",
+    "preparación global «media-alta» con obligaciones críticas sin evidencia; inspección encuentra lo que el promedio escondía"
+   ],
+   [
+    "Cultura medida por percepción",
+    "encuestas anuales de clima usadas como evidencia de cultura de riesgo",
+    "near-miss/colaborador < 1 con encuestas favorables; incidentes severos sin antecedentes reportados"
+   ],
+   [
+    "Brechas sin plan documentado",
+    "hallazgos de auditoría gestionados verbalmente",
+    "brechas críticas >90 días sin hitos ni responsable; exposición sancionadora alta no declarada al directorio"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana evitó una multa escalada documentando la remediación de 2 de 3 brechas críticas y presentando el plan con hitos trimestrales de la tercera; la SBS cerró el requerimiento con seguimiento ordinario, y el caso se convirtió en el estándar interno de gestión de hallazgos: ningún hallazgo crítico sin plan documentado en 30 días.",
+  "mermaid": "graph LR\n  A[Brecha detectada] --> B{Critica?}\n  B -->|si| C[Plan documentado <= 30 dias]\n  C --> D{Hitos cumplidos?}\n  D -->|si| E[Cierre ordinario]\n  D -->|no| F[Escalon sancionador]\n  B -->|no| G[Remediacion programada]\n  G --> E\n  F --> H[Multa / medida correctiva]",
+  "exercise": [
+   "Autoevaluación del régimen sancionador y cultura",
+   [
+    "Enumera las brechas abiertas con antigüedad y severidad.",
+    "Calcula la exposición sancionadora (alta/media/baja) con criterios explícitos.",
+    "Mide la cultura con conductas: near-miss/colaborador y tiempo de escalado.",
+    "Completa el esqueleto Python de preparación global con mínimos bloqueantes."
+   ],
+   "# completa esta función: preparacion global con puertas bloqueantes\ndef preparacion_global(dim: dict) -> str:\n    \"\"\"Devuelve 'alta' | 'media' | 'baja' | 'bloqueada'.\n    Puerta documental: ok/total >= 0.95 o plan_con_hitos para el resto.\n    Puerta gobierno: apetito aprobado y revision < 12 meses.\"\"\"\n    # completar: evaluar puertas antes de promediar\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "La exposición sancionadora se calcula con brechas, antigüedad y planes, no con impresiones.",
+   "La cultura se mide con near-miss/colaborador y tiempo de escalado, no con encuestas.",
+   "Las puertas documental y de gobierno son bloqueantes antes de promediar.",
+   "Ningún hallazgo crítico queda sin plan documentado en 30 días."
+  ],
+  "takeaways": [
+   "El régimen sancionador escala por antigüedad de brechas sin plan: multa, medida correctiva y cancelación son la secuencia.",
+   "La cultura de riesgo se mide con conductas observables: near-miss reportados y velocidad de escalado.",
+   "La evaluación integradora usa mínimos bloqueantes (documental, gobierno) antes de promediar medición y cultura.",
+   "El estándar operativo es: hallazgo crítico → plan documentado en 30 días → hitos trimestrales."
+  ]
+ },
+ {
+  "key": "Lección 1: Fundamentos del riesgo — Identificación, Medición",
+  "concepts": [
+   [
+    "Anatomía de la matriz de riesgos SBS",
+    "La matriz de riesgos debe documentar la probabilidad e impacto de cada evento [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La matriz operativa tiene siete columnas: identificador del evento, descripción, categoría SBS, probabilidad (1-5 con anclas), impacto (1-5 con anclas), dueño del riesgo y controles asociados con estado. La matriz no es una lámina de presentación: es el registro vivo que alimenta KRIs, escenarios y reportes.",
+    "La decisión de diseño es la unidad de análisis: filas por categoría (4 filas) no permiten remediación; filas por evento atómico (40-80) la permiten. La práctica peruana converge en eventos atómicos agrupados por categoría, con un máximo de 15-20 filas visibles para el directorio y el detalle completo para la segunda línea.",
+    "La fila «fraude externo en transferencias» de una billetera digital lleva P=4, I=3, dueño «gerencia de operaciones», control «MFA + límites por dispositivo» con estado «operativo»."
+   ],
+   [
+    "Escalas ancla para probabilidad e impacto",
+    "El reglamento exige un sistema acorde con el tamaño, la naturaleza de las operaciones y la complejidad [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. Las anclas traducen esa proporcionalidad en números verificables: probabilidad 1 = «sin eventos en 24 meses», 3 = «1-3 eventos por trimestre», 5 = «semanal o más»; impacto 1 = «< PEN 3.700», 3 = «PEN 37.000-185.000», 5 = «> PEN 925.000 o afectación regulatoria». Las anclas convierten el debate de comité en una verificación contra datos.",
+    "El anti-patrón es la escala sin anclas («bajo/medio/alto» subjetivo): dos evaluadores califican el mismo evento distinto y la matriz pierde trazabilidad. Con anclas, la discusión se traslada al dato («¿cuántos eventos registramos el último trimestre?») y la calificación se vuelve reproducible.",
+    "El comité verifica el evento «phishing» contra el registro: 14 eventos el último trimestre → ancla P=3 (1-3/mes); pérdida mayor PEN 41.000 → ancla I=3."
+   ],
+   [
+    "Del evento al dueño: la columna que sostiene la matriz",
+    "El sistema exige identificar, medir, monitorear, controlar y reportar [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La columna «dueño» es la que sostiene el ciclo: sin dueño de primera línea, el control envejece sin mantenimiento y el KRI no tiene quien responda por su meta. Cada dueño responde por la vigencia del control, la evidencia de operación y el plan de mejora.",
+    "El error estructural es asignar la propiedad a la segunda línea (el área de riesgo es dueña de TODAS las filas): la segunda línea mide y desafía; si también es dueña, el desafío desaparece. La regla operativa: dueño siempre en primera línea; segunda línea valida; auditoría verifica.",
+    "La fila «disponibilidad del switch de pagos» tiene dueño al líder de plataforma; el área de riesgo objeta la calificación P=3 con datos de incidentes y el comité ajusta a P=4 con acta."
+   ]
+  ],
+  "practical": [
+   "El procedimiento construye la matriz completa desde el inventario de eventos, con anclas y dueños.",
+   [
+    "Volcar el inventario de eventos atómicos y agrupar por categoría SBS.",
+    "Calificar probabilidad e impacto contra las escalas ancla, citando el dato fuente.",
+    "Asignar dueño de primera línea y controles con estado por evento.",
+    "Publicar la versión de directorio (top 15 por exposición) y archivar el detalle completo."
+   ],
+   "# matriz de riesgos (extracto con anclas)\nmatriz_riesgos = [\n  {\n    \"evento_id\": \"EVR-PAG-07\",\n    \"descripcion\": \"Fraude externo en transferencias QR\",\n    \"categoria_sbs\": \"fraude_externo\",\n    \"probabilidad\": 4,   # ancla: 1-3 eventos/semana\n    \"impacto\": 3,        # ancla: PEN 37k-185k\n    \"dueno\": \"gerencia_operaciones\",\n    \"controles\": [\n      {\"nombre\": \"MFA en alta de dispositivo\", \"estado\": \"operativo\"},\n      {\"nombre\": \"limite diario por dispositivo\", \"estado\": \"operativo\"},\n    ],\n    \"dato_fuente_p\": \"registro_eventos 2026-Q3: 38 eventos\",\n  },\n  # completa: EVR-PAG-11 indisponibilidad switch (P, I, dueno)\n]",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Filas por categoría en lugar de evento",
+    "matrices de 4 filas que no permiten remediación ni dueño por evento",
+    "controles compartidos por eventos heterogéneos; KRIs sin responsable; remediación imposible de rastrear"
+   ],
+   [
+    "Escala sin anclas",
+    "comités que califican «bajo/medio/alto» de memoria",
+    "misma fila calificada distinto en dos sesiones; sin dato fuente citado en la celda"
+   ],
+   [
+    "Dueño asignado a la segunda línea",
+    "áreas de riesgo que asumen la propiedad de todas las filas",
+    "RACI con segunda línea como responsable; controles sin mantenimiento por falta de dueño operativo; auditoría señala la pérdida de independencia"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana reconstruyó su matriz en 6 semanas: 47 eventos atómicos con anclas, dueños de primera línea y dato fuente en cada celda; la sesión de directorio aprobó el top 15 por exposición y la inspección SBS citó la matriz como evidencia de un sistema «proporcional y operativo», no documental.",
+  "mermaid": "graph TD\n  A[Inventario eventos atomicos] --> B[Agrupacion por categoria SBS]\n  B --> C[Calificacion con anclas]\n  C --> D{Dato fuente citado?}\n  D -->|no| E[Recalificar con registro]\n  D -->|si| F[Dueno de primera linea]\n  F --> G[Controles con estado]\n  G --> H[Version directorio top-15]\n  G --> I[Detalle completo segunda linea]",
+  "exercise": [
+   "Construcción de la matriz con anclas",
+   [
+    "Toma los 8 eventos del enunciado con sus datos de frecuencia y pérdida.",
+    "Califica P e I con las anclas, citando el dato fuente.",
+    "Asigna dueño y controles por evento.",
+    "Completa el esqueleto Python que valida que toda fila tenga ancla, dato y dueño."
+   ],
+   "# completa esta función: valida una fila de la matriz\ndef fila_valida(fila: dict) -> bool:\n    \"\"\"True si P e I en rango 1-5, dato_fuente presente y dueno de\n    primera linea (no contiene 'riesgo' ni 'cumplimiento').\"\"\"\n    # completar: validacion de ancla, dato y dueno\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "Las 8 filas tienen P e I con ancla explícita y dato fuente citado.",
+   "Cada fila tiene dueño de primera línea identificado.",
+   "Los controles listados tienen estado (operativo, en implementación, obsoleto).",
+   "El esqueleto Python rechaza filas sin ancla, dato o con dueño de segunda línea."
+  ],
+  "takeaways": [
+   "La matriz SBS es un registro vivo de eventos atómicos con 7 columnas, no una lámina de comité.",
+   "Las escalas ancla convierten la calificación en verificación contra datos y la hacen reproducible.",
+   "El dueño es siempre de primera línea: la segunda mide y desafía, no posee.",
+   "La versión de directorio muestra el top 15 por exposición; el detalle completo queda para la segunda línea."
+  ]
+ },
+ {
+  "key": "Lección 2: Aplicación práctica del riesgo — Identificación, Medición",
+  "concepts": [
+   [
+    "El apetito de riesgo del directorio",
+    "El apetito de riesgo debe ser aprobado por el directorio y revisado al menos una vez al año [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El documento de apetito traduce la estrategia en límites medibles: exposición máxima por categoría (por ejemplo, pérdida operacional anual esperada < PEN 400.000), tolerancias por evento severo (P95 < PEN 250.000) y umbrales de escalamiento (2 breach de tolerancia consecutivos → revisión extraordinaria). El apetito sin límites numéricos es una declaración de intenciones, no un instrumento de gobierno.",
+    "La decisión de diseño es la granularidad del apetito: un límite global único es simple pero no acciona ninguna acción específica; límites por categoría (fraude, tecnológico, legal) con umbrales de alerta al 70% y 90% permiten gestión anticipada. La práctica converge en 5-8 límites cuantitativos con semáforo.",
+    "El apetito de una fintech de pagos fija «pérdida anual por fraude externo < PEN 300.000»; el KRI mensual cruza el 72% en octubre y dispara la alerta temprana al comité."
+   ],
+   [
+    "KRIs: de la matriz al tablero mensual",
+    "La SBS recomienda que la alta dirección revise los indicadores clave de riesgo (KRIs) con frecuencia mensual [https://www.gob.pe/institucion/sbs/informes-publicaciones]. Un KRI operativo tiene cuatro atributos: fórmula medible contra un sistema de datos real, meta (umbral verde), umbral de alerta (ámbar, típicamente 70-90% de la meta) y responsable de respuesta. La cadena completa es: evento de la matriz → KRI → límite del apetito → acción cuando se rompe.",
+    "El anti-patrón es el KRI decorativo: «número de capacitaciones» no mide riesgo; «eventos de fraude por cada 10.000 transacciones con umbral 1.5» sí. La validación de un KRI es empírica: en la serie histórica, ¿rompió el umbral antes de los incidentes severos? Un KRI que nunca se rompió ni se cumplió no discrimina nada.",
+    "El KRI «tasa de intentos de fraude por 10.000 transacciones QR» con meta ≤ 2.0 y alerta ≥ 1.4 se alimentó del registro de eventos; el pico de noviembre (1.8) activó la revisión de límites por dispositivo."
+   ],
+   [
+    "Diseño de KRIs para fraude externo en pagos QR",
+    "Las empresas supervisadas reportan eventos con taxonomías estándar y la medición debe ser proporcional a la operación [https://www.gob.pe/institucion/sbs/informes-publicaciones. Para el fraude externo en pagos QR interoperables, la familia de KRIs cubre tres capas: prevención (intentos bloqueados/10.000 transacciones), detección (tiempo medio de detección en minutos) y respuesta (porcentaje de reclamos resueltos < 72 horas). Cada capa tiene dueño distinto: prevención es de la primera línea; detección combina SOC y fraude; respuesta es de operaciones.",
+    "La calibración usa la serie histórica propia: la meta no se copia de la industria si el contexto difiere. Una billetera con 1.2M transacciones mensuales y 38 eventos de frauda por trimestre calibra su KRI en 2.0; otra con 200K transacciones y perfil distinto puede calibrar en 1.2. La recalibración es semestral o tras un incidente severo.",
+    "El tablero mensual muestra la familia completa: prevención 1.8 (ámbar), detección 47 min (verde), respuesta 91% (verde); el comité exige plan para la prevención en 30 días."
+   ]
+  ],
+  "practical": [
+   "El procedimiento diseña y calibra una familia de KRIs contra el apetito aprobado.",
+   [
+    "Derivar 3 KRIs del evento «fraude externo en QR» (prevención, detección, respuesta).",
+    "Calibrar metas y umbrales contra la serie histórica del registro de eventos.",
+    "Conectar cada KRI con el límite del apetito que protege.",
+    "Montar el tablero mensual con semáforo y responsable de respuesta."
+   ],
+   "# familia de KRIs para fraude externo en pagos QR\nkris_fraude_qr = [\n  {\n    \"kri\": \"intentos_fraude_por_10k_tx\",\n    \"formula\": \"eventos_bloqueados / transacciones * 10000\",\n    \"fuente\": \"registro_eventos + core_pagos\",\n    \"meta\": 2.0, \"alerta\": 1.4,\n    \"limite_apetito\": \"perdida_anual_fraude < PEN 300000\",\n    \"responsable\": \"gerencia_operaciones\",\n  },\n  {\n    \"kri\": \"tiempo_deteccion_min\",\n    \"formula\": \"mediana(deteccion - ocurrencia)\",\n    \"fuente\": \"registro_eventos\",\n    \"meta\": 60, \"alerta\": 45,   # completa: responsables\n    \"limite_apetito\": \"P95 severidad < PEN 250000\",\n  },\n]",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Apetito sin límites numéricos",
+    "declaraciones estratégicas sin umbrales medibles",
+    "apetito aprobado sin ninguna cifra; breach indefinible; revisión anual formal sin contenido"
+   ],
+   [
+    "KRI decorativo",
+    "indicadores de actividad (capacitaciones, reuniones) usados como KRIs",
+    "KRIs sin correlación con incidentes en la serie histórica; metas copiadas de la industria sin calibración local"
+   ],
+   [
+    "Tablero sin responsable de respuesta",
+    "dashboards que se miran y se archivan",
+    "breach de KRI sin acción registrada; comités sin minuta de decisión; KRIs en rojo por más de 2 meses sin plan"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana de billeteras calibró su KRI de intentos de fraude por 10.000 transacciones QR en 2.0 tras analizar 15 meses de historia; el pico de noviembre (1.8) activó la alerta temprana, el comité ajustó el límite diario por dispositivo y la tasa volvió a 1.1 en cinco semanas sin perder volumen transaccional.",
+  "mermaid": "graph LR\n  A[Evento matriz: fraude QR] --> B[KRI prevencion]\n  A --> C[KRI deteccion]\n  A --> D[KRI respuesta]\n  B --> E{>= alerta?}\n  E -->|si| F[Alerta al comite]\n  F --> G[Plan 30 dias]\n  B --> H[Limite apetito PEN 300k]\n  H --> I{Breach?}\n  I -->|si| J[Revision extraordinaria]",
+  "exercise": [
+   "Diseño y calibración de una familia de KRIs",
+   [
+    "Deriva los 3 KRIs del evento de fraude QR con fórmula y fuente.",
+    "Calibra meta y alerta con la serie histórica del enunciado.",
+    "Conecta cada KRI al límite del apetito que protege.",
+    "Completa el esqueleto Python del semáforo mensual."
+   ],
+   "# completa esta funcion: semaforo de un KRI\ndef semaforo(kri: dict, valor: float) -> str:\n    \"\"\"Devuelve 'verde' | 'ambar' | 'rojo' segun meta y alerta.\n    Para KRIs 'menor es mejor' (tasa): valor <= meta -> verde;\n    valor >= alerta -> ambar; breach del limite asociado -> rojo.\"\"\"\n    # completar: comparar contra meta, alerta y limite\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "Los 3 KRIs tienen fórmula, fuente de datos y responsable.",
+   "Metas y alertas calibradas con serie histórica propia, citada.",
+   "Cada KRI referencia el límite de apetito que protege.",
+   "El semáforo Python distingue verde, ámbar y rojo con breach del límite."
+  ],
+  "takeaways": [
+   "El apetito son 5-8 límites numéricos con semáforo, no una declaración de intenciones.",
+   "Un KRI válido se alimenta de datos reales, tiene meta, alerta y responsable, y discriminó en la historia.",
+   "La familia de KRIs de fraude cubre prevención, detección y respuesta con dueños distintos.",
+   "La calibración es local (serie propia) y se recalibra semestralmente o tras incidente severo."
+  ]
+ },
+ {
+  "key": "Lección 3: Análisis y medición del riesgo — Identificación, Medición",
+  "concepts": [
+   [
+    "El contenido mínimo de los reportes periódicos",
+    "Las fintechs bajo régimen de supervisión deben presentar reportes periódicos a la SBS [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El contenido mínimo del reporte de riesgos incluye: estado del inventario (altas, bajas, recalificaciones), eventos del período con pérdida por categoría, KRIs con tendencia contra meta, brechas de remediación con antigüedad y evidencia de la revisión del apetito. El reporte no es un adjunto de correo: es un expediente estructurado con versión, responsable y hash de integridad.",
+    "La decisión de diseño es la frecuencia por audiencia: la SBS recibe el reporte regulatorio en el plazo normativo; el directorio recibe el tablero mensual ejecutivo (1 página + anexo KRIs); la alta dirección recibe el tablero operativo semanal con eventos abiertos. Duplicar el artefacto por audiencia sin una única fuente de datos garantiza inconsistencias: el número de eventos del directorio debe salir del MISMO registro que el reporte SBS.",
+    "El reporte trimestral de una fintech declara 41 eventos (38 fraude externo, 2 tecnológico, 1 legal), pérdida agregada PEN 87.500, 3 KRIs en ámbar y 2 brechas con plan; el mismo registro alimenta el tablero del directorio."
+   ],
+   [
+    "Tablero mensual de KRIs para la alta dirección",
+    "La SBS recomienda que la alta dirección revise los KRIs con frecuencia mensual [https://www.gob.pe/institucion/sbs/informes-publicaciones]. El tablero mensual efectivo tiene tres bloques: semáforo de KRIs (valor, meta, tendencia de 3 meses), eventos del mes con los 5 mayores por pérdida o cercanía al límite, y decisiones requeridas (qué necesita la alta dirección: presupuesto, cambio de política, escalamiento). Cada bloque responde una pregunta distinta: cómo vamos, qué pasó, qué se decide.",
+    "El anti-patrón es el tablero-inventario: 60 métricas sin jerarquía donde nada resalta. El tablero ejecutivo se limita a 8-12 KRIs con semáforo; el detalle vive en los anexos. La tendencia importa tanto como el valor: un KRI en 65% del límite con tendencia +15% mensual es más urgente que uno en 80% estable.",
+    "El tablero de marzo muestra «intentos de fraude/10k» en 1.6 (verde) pero con tendencia +18% en 3 meses; la alta dirección aprueba reforzar MFA antes de cruzar la alerta."
+   ],
+   [
+    "Trazabilidad del dato: del registro al reporte",
+    "El sistema exige reportar los riesgos identificados y medidos [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La trazabilidad exige que cada cifra del reporte pueda rastrearse hasta el registro operativo: evento → KRI → tablero → reporte SBS. La cadena se implementa con identificadores estables y exportaciones versionadas con hash; cualquier cifra del reporte debe poder regenerarse desde el registro en cualquier auditoría posterior.",
+    "El punto débil típico es la capa manual: hojas de cálculo intermedias donde se «consolidan» cifras con fórmulas invisibles. La regla operativa: ninguna cifra llega al reporte sin consulta reproducible (SQL contra el registro o exportación firmada); las hojas de cálculo quedan prohibidas como fuente, permitidas como borrador.",
+    "El auditor regenera el total de eventos del reporte (41) contra el registro y obtiene 41; el hash del archivo enviado a la SBS coincide con el expediente interno."
+   ]
+  ],
+  "practical": [
+   "El procedimiento monta el tablero mensual y la exportación del reporte desde el registro único.",
+   [
+    "Generar el semáforo de KRIs con valor, meta y tendencia de 3 meses desde el registro.",
+    "Listar los 5 eventos del mes de mayor pérdida o cercanía al límite.",
+    "Redactar las decisiones requeridas para la alta dirección (máximo 3).",
+    "Exportar el reporte con versión, hash y responsable, desde la misma consulta."
+   ],
+   "# exportacion mensual reproducible\nimport hashlib, json\n\ndef exportar_reporte(registro: list, kris: list, version: str) -> dict:\n    \"\"\"Construye el reporte SBS desde el registro; devuelve dict con hash.\"\"\"\n    eventos_periodo = [e for e in registro if e[\"periodo\"] == \"2026-11\"]\n    reporte = {\n        \"version\": version,\n        \"eventos_total\": len(eventos_periodo),\n        \"perdida_agregada\": sum(e[\"perdida_real\"] for e in eventos_periodo),\n        \"kris\": [{\"k\": k[\"kri\"], \"valor\": k[\"valor\"], \"meta\": k[\"meta\"]} for k in kris],\n    }\n    # completa: hash sha256 del cuerpo canonico\n    return reporte\n",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Cifras consolidadas en hojas de cálculo",
+    "reportes armados manualmente desde exportaciones parciales",
+    "cifras del directorio distintas de las del reporte SBS; fórmulas invisibles sin revisión; imposible regenerar el número en auditoría"
+   ],
+   [
+    "Tablero-inventario de 60 métricas",
+    "dashboards que pretenden mostrar todo",
+    "ninguna métrica resalta; decisiones no tomadas; tendencia ausente en KRI críticos"
+   ],
+   [
+    "Reporte sin versión ni hash",
+    "correos con adjuntos renombrados a mano",
+    "múltiples «versiones finales» circulando; imposible identificar la entregada; hallazgo típico de inspección"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana automatizó su tablero mensual: los KRIs se calculan por consulta directa al registro de eventos, el reporte SBS se exporta con hash SHA-256 y la sesión de directorio revisa el mismo artefacto que se entrega al regulador; la inspección de 2026 reprodujo cada cifra del reporte en menos de una hora y no encontró diferencias.",
+  "mermaid": "graph TD\n  A[Registro de eventos] --> B[Consulta KRIs]\n  A --> C[Top 5 eventos]\n  B --> D[Tablero mensual]\n  C --> D\n  D --> E[Decisiones requeridas]\n  A --> F[Export reporte + hash]\n  F --> G[SBS]\n  D --> H[Directorio]\n  D --> I[Alta direccion]",
+  "exercise": [
+   "Tablero mensual desde el registro único",
+   [
+    "Calcula los 8 KRIs del enunciado con valor, meta y tendencia de 3 meses.",
+    "Selecciona los 5 eventos del mes de mayor pérdida o cercanía al límite.",
+    "Redacta las 3 decisiones requeridas para la alta dirección.",
+    "Completa el esqueleto Python del reporte con hash de integridad."
+   ],
+   "# completa esta funcion: hash de integridad del reporte\ndef hash_reporte(reporte: dict) -> str:\n    \"\"\"Devuelve sha256 del cuerpo canonico (json.dumps con sort_keys,\n    separadores compactos, ensure_ascii=False).\"\"\"\n    # completar: serializar y hashear\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "El semáforo incluye valor, meta y tendencia de 3 meses por KRI.",
+   "Los 5 eventos se seleccionan por pérdida o cercanía al límite con criterio explícito.",
+   "Las decisiones requeridas son accionables y máximo 3.",
+   "El reporte exporta con versión, responsable y hash reproducible."
+  ],
+  "takeaways": [
+   "El tablero ejecutivo son 8-12 KRIs con semáforo y tendencia; el detalle vive en anexos.",
+   "Directorio y SBS consumen la misma fuente de datos: una sola verdad por cifra.",
+   "La trazabilidad evento → KRI → tablero → reporte se implementa con ids estables y hash.",
+   "Ninguna cifra llega al reporte desde una hoja de cálculo intermedia."
+  ]
+ },
+ {
+  "key": "Lección 4: Evaluación integradora del riesgo — Identificación, Medición",
+  "concepts": [
+   [
+    "Priorización de brechas con probabilidad e impacto",
+    "La matriz de riesgos permite priorizar la remediación usando probabilidad e impacto [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La priorización efectiva usa un índice compuesto: exposición (P×I) × antigüedad de la brecha × degradación del control. Una brecha en un evento P=4×I=3 con 120 días de antigüedad y control degradado puntúa más alto que una P=2×I=5 recién detectada, porque la primera ya está materializándose. El índice no sustituye el juicio: lo ordena.",
+    "La decisión de diseño es la regla de corte: remediar «todo lo crítico» sin presupuesto explícito genera listas eternas. La práctica regulatoria converge en: brechas con índice > umbral se remedian en 30-60 días con plan documentado; el resto entra al backlog trimestral con revisión de índice. El directorio ve el índice agregado por categoría y su evolución.",
+    "El índice de la brecha «MFA parcial en alta de dispositivos» (P4×I3, 120 días, control degradado) da 4×3×2×1.5 = 36; encabeza la cola frente a «依赖 proveedor SMS» (P2×I4, 20 días, control operativo) con índice 10."
+   ],
+   [
+    "Escenarios de pérdida y suficiencia de la medición",
+    "Los enfoques cuantitativos como escenarios de pérdida complementan la matriz [https://www.gob.pe/institucion/sbs/informes-publicaciones]. Juzgar la suficiencia de la medición exige tres pruebas: cobertura (¿cada categoría SBS tiene al menos un escenario severo documentado?), calibración (¿los supuestos difieren >2x de la serie histórica?) y acción (¿algún límite del apetito se ajustó por un escenario?). Una medición que pasa las tres pruebas sostiene el apetito; si falla una, el límite es una cifra sin fundamento.",
+    "El error de suficiencia más común es la cobertura selectiva: escenarios detallados para fraude (fácil de imaginar) y vacío para riesgo legal (incómodo de cuantificar). La prueba de cobertura se aplica por categoría SBS, no por facilidad; el riesgo legal demanda escenarios de sanción y litigio con supuestos explícitos, aunque sean incómodos.",
+    "La medición de una fintech pasa cobertura (4 categorías, 4 escenarios), falla calibración en tecnológico (supuesto 0.5/año vs historia 2/año) y el comité ajusta el supuesto y el límite."
+   ],
+   [
+    "Suficiencia agregada del sistema de medición",
+    "El sistema debe ser proporcional al tamaño y complejidad [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La suficiencia agregada se evalúa con la cadena completa: eventos → matriz con anclas → KRIs calibrados → escenarios recalibrados → límites del apetito. La cadena se rompe por su eslabón más débil: KRIs perfectos sobre una matriz sin anclas miden ruido con precisión.",
+    "La evaluación integradora usa mínimos bloqueantes como en el gobierno: si la matriz carece de anclas o los escenarios de recalibración, la medición global no puede declararse «alta» sin importar cuán sofisticado sea el tablero. La calificación honesta impulsa la inversión donde rompe la cadena, no donde brilla el dashboard.",
+    "La autoevaluación declara medición «media»: KRIs y tablero excelentes, escenarios sin recalibrar; el plan de mejora ataca la recalibración, no la compra de más herramientas."
+   ]
+  ],
+  "practical": [
+   "El procedimiento puntúa las brechas con el índice compuesto y evalúa la suficiencia de la medición.",
+   [
+    "Calcular el índice de cada brecha: exposición × antigüedad × degradación.",
+    "Ordenar la cola y definir el corte 30-60 días con presupuesto.",
+    "Aplicar las tres pruebas de suficiencia (cobertura, calibración, acción) a la medición.",
+    "Emitir la calificación de medición con mínimos bloqueantes y plan de mejora."
+   ],
+   "# indice de priorizacion de brechas\ndef indice_brecha(b: dict) -> float:\n    \"\"\"Exposicion (P*I) * factor antiguedad * factor degradacion.\n    Antiguedad: <30d=1.0, 30-90d=1.5, >90d=2.0.\n    Degradacion: operativo=1.0, parcial=1.5, degradado=2.0.\"\"\"\n    exposicion = b[\"probabilidad\"] * b[\"impacto\"]\n    antiguedad = 1.0 if b[\"dias\"] < 30 else (1.5 if b[\"dias\"] <= 90 else 2.0)\n    degradacion = {\"operativo\": 1.0, \"parcial\": 1.5, \"degradado\": 2.0}[b[\"control\"]]\n    return exposicion * antiguedad * degradacion\n\n# completa: ordenar la cola y aplicar el corte presupuestario",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Remediar «todo lo crítico» sin presupuesto",
+    "listas de brechas críticas sin recursos asignados",
+    "brechas críticas >90 días sin plan; índice agregado sin evolución; directorio sin decisión de presupuesto"
+   ],
+   [
+    "Cobertura selectiva de escenarios",
+    "escenarios solo para fraude, vacío en riesgo legal",
+    "categorías SBS sin escenario severo documentado; límites de apetito sin fundamento en categorías no modeladas"
+   ],
+   [
+    "Medición declarada alta por el dashboard",
+    "inversión en visualización sobre calidad del dato",
+    "cadena rota: KRIs sofisticados sobre matriz sin anclas o escenarios sin recalibrar; autoevaluación no bloqueante"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana priorizó 23 brechas con el índice compuesto: las 5 superiores (índice >30) entraron a plan 30-60 días con presupuesto asignado y las 18 restantes al backlog trimestral; el índice agregado por categoría bajó de 187 a 74 en dos trimestres y la inspección SBS valoró la «gestión de brechas con criterio explícito y medible».",
+  "mermaid": "graph TD\n  A[Brecha] --> B[Indice: P x I x antiguedad x degradacion]\n  B --> C{Indice > umbral?}\n  C -->|si| D[Plan 30-60 dias + presupuesto]\n  C -->|no| E[Backlog trimestral]\n  D --> F[Evolucion del indice al directorio]\n  E --> F\n  F --> G{Suficiencia: cobertura + calibracion + accion}\n  G -->|falla| H[Plan de mejora del eslabon]\n  G -->|pasa| I[Medicion sostiene el apetito]",
+  "exercise": [
+   "Priorización de brechas con índice compuesto",
+   [
+    "Calcula el índice de las 10 brechas del enunciado.",
+    "Ordena la cola y define el corte con presupuesto explícito.",
+    "Aplica las tres pruebas de suficiencia a la medición de la fintech del caso.",
+    "Completa el esqueleto Python del corte presupuestario."
+   ],
+   "# completa esta funcion: corte presupuestario de la cola\ndef cortar_cola(brechas: list, presupuesto_horas: int) -> tuple:\n    \"\"\"Devuelve (plan_30_60d, backlog) maximizando la suma de indices\n    sin exceder presupuesto_horas. Cada brecha tiene 'horas'.\"\"\"\n    # completar: ordenar por indice descendente y cortar por presupuesto\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "El índice compuesto se calcula con exposición, antigüedad y degradación por brecha.",
+   "El corte 30-60 días tiene presupuesto explícito en horas.",
+   "Las tres pruebas de suficiencia se aplican por categoría SBS.",
+   "La calificación de medición usa mínimos bloqueantes honestos."
+  ],
+  "takeaways": [
+   "El índice compuesto (P×I × antigüedad × degradación) ordena la remediación donde ya se materializa el riesgo.",
+   "La suficiencia de la medición son tres pruebas: cobertura por categoría, calibración contra historia y acción sobre el apetito.",
+   "La cadena de medición se rompe por el eslabón más débil, no por el menos visible.",
+   "El corte de cola es presupuestario y explícito: «todo crítico» sin recursos es una lista eterna."
+  ]
+ },
+ {
+  "key": "Lección 1: Fundamentos del riesgo — Gobierno, Continuidad del Negocio",
+  "concepts": [
+   [
+    "El flujo de aprobación del apetito",
+    "El apetito de riesgo debe ser aprobado por el directorio y revisado al menos una vez al año [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El flujo formal tiene cinco estaciones: propuesta de la segunda línea con análisis cuantitativo, revisión de la alta dirección (coherencia con estrategia y presupuesto), sesión de directorio con acta y votación, difusión a dueños de riesgo con traducción operativa, y evidencia archivada en el expediente. Cada estación deja artefacto verificable: análisis, minuta, acta, comunicación y archivo.",
+    "La decisión de diseño es qué se aprueba: una cifra global o la familia de límites con semáforo. El directorio que aprueba 5-8 límites con umbrales de alerta puede gobernar; el que aprueba una cifra anual solo ratifica. La práctica de gobierno exige que la sesión de directorio discuta al menos un límite en el borde (el más cercano al incumplimiento) con escenario y plan asociados.",
+    "El acta de febrero registra la aprobación de 6 límites; el límite de fraude externo se discute con el escenario P95 y el plan de refuerzo de MFA; la difusión interna traduce cada límite a metas de equipos."
+   ],
+   [
+    "Revisión anual obligatoria con delta",
+    "La revisión al menos una vez al año no es renovación automática: es re-evaluación [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La revisión anual documenta el delta: qué límites se rompieron y por qué, qué cambió en el contexto (volumen, productos, regulación), qué escenarios se recalibraron y qué propone la segunda línea. El directorio aprueba, ajusta o rechaza límites específicos, nunca renueva todo en bloque sin discusión.",
+    "El anti-patrón es la revisión de goma: el mismo PDF del año anterior con fecha nueva. La evidencia de revisión real es el delta cuantitativo: incumplimientos del período, recalibraciones y decisiones específicas por límite. Una revisión sin un solo cambio propuesto tras dos incumplimientos del año es inválida de facto.",
+    "La revisión 2026 de una fintech muestra 2 incumplimientos del límite de fraude, recalibración del escenario tecnológico (de 0.5 a 2 eventos/año) y propone bajar la exposición agregada 15 por ciento; el directorio aprueba con acta y difusión."
+   ],
+   [
+    "Atribución de responsabilidades por línea de defensa",
+    "El gobierno corporativo exige roles claros entre directorio, alta dirección y las tres líneas de defensa [https://www.sbs.gob.pe/normativas/ley-31143]. La atribución en incidentes usa la matriz de responsabilidad: quien decide (dueño de primera línea), quien mide y desafía (segunda), quien asegura (tercera), quien gobierna (directorio). La atribución no busca culpables: explica qué eslabón falló para remediar el sistema, no castigar a la persona que reportó.",
+    "El error de diseño es la atribución difusa: incidentes cerrados con «falla del proceso» sin eslabón identificado. La matriz RACI del riesgo asigna cada evento tipo a un rol; el análisis post-incidente identifica el eslabón (detección tardía, control degradado, respuesta lenta) y la remediación apunta al eslabón, no a la persona.",
+    "El incidente de fraude interno cierra con eslabón «control de acceso degradado 45 días sin alerta»: la remediación automatiza la alerta de degradación; nadie es sancionado por reportar."
+   ]
+  ],
+  "practical": [
+   "El procedimiento ejecuta el flujo completo de aprobación y revisión anual del apetito con artefactos verificables.",
+   [
+    "Preparar la propuesta con análisis cuantitativo e incumplimientos del período.",
+    "Documentar la revisión de alta dirección y la sesión de directorio con acta.",
+    "Difundir los límites aprobados con traducción operativa por equipo.",
+    "Archivar la evidencia completa en el expediente de cumplimiento."
+   ],
+   "# flujo de aprobacion del apetito (estaciones y artefactos)\nflujo_apetito = [\n  {\"estacion\": \"propuesta_segunda_linea\", \"artefacto\": \"analisis_cuantitativo.pdf\"},\n  {\"estacion\": \"revision_alta_direccion\", \"artefacto\": \"minuta_ad.pdf\"},\n  {\"estacion\": \"directorio\", \"artefacto\": \"acta_directorio_2026-02.pdf\"},\n  {\"estacion\": \"difusion\", \"artefacto\": \"comunicado_limites.pdf\"},\n  {\"estacion\": \"archivo\", \"artefacto\": \"expediente/apetito/2026/\"},\n  # completa: la revision anual exige delta (breach, recalibracion, propuesta)\n]",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Aprobación en bloque sin discusión",
+    "directorios que renuevan el apetito anual sin revisar un solo número",
+    "actas sin discusión de límites en el borde; revisión idéntica al año anterior; cero cambios propuestos tras incumplimientos"
+   ],
+   [
+    "Apetito sin traducción operativa",
+    "límites aprobados que ningún equipo conoce",
+    "dueños de riesgo sin metas derivadas; KRIs desconectados del límite aprobado; incumplimiento sin responsable de respuesta"
+   ],
+   [
+    "Atribución difusa post-incidente",
+    "cierre con «falla del proceso» sin eslabón",
+    "incidentes sin eslabón identificado; remediación genérica; subreporte por miedo a la atribución personal"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana instituyó el flujo de cinco estaciones: la propuesta de 2026 incluyó el delta (2 incumplimientos, 1 recalibración), el directorio discutió el límite de fraude en el borde con su escenario, y la difusión tradujo cada límite a metas de equipo; la evidencia archivada permitió responder a la SBS en 48 horas cuando solicitó el historial de decisiones de apetito.",
+  "mermaid": "graph TD\n  A[Propuesta 2a linea] --> B[Revision alta direccion]\n  B --> C[Sesion directorio]\n  C -->|acta y votacion| D[Difusion con traduccion]\n  D --> E[Expediente archivado]\n  F[Revision anual: delta] --> A\n  G[Breach del periodo] --> F\n  H[Recalibraciones] --> F",
+  "exercise": [
+   "Flujo de aprobación del apetito",
+   [
+    "Redacta la propuesta con los 6 límites, incumplimientos del período y recalibraciones.",
+    "Prepara el guion de sesión de directorio con el límite en el borde.",
+    "Difunde los límites con traducción operativa por equipo.",
+    "Completa el esqueleto Python que valida el expediente completo."
+   ],
+   "# completa esta funcion: valida el expediente del apetito\ndef expediente_valido(artefactos: list) -> bool:\n    \"\"\"True si contiene analisis, minuta, acta, difusion y archivo,\n    y la revision anual incluye delta (breach o recalibracion).\"\"\"\n    # completar: verificar estaciones y delta\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "La propuesta incluye incumplimientos del período y recalibraciones, no solo cifras nuevas.",
+   "El guion de sesión discute el límite más cercano al incumplimiento con escenario y plan.",
+   "La difusión traduce cada límite a metas por equipo.",
+   "El expediente valida las 5 estaciones y el delta anual."
+  ],
+  "takeaways": [
+   "El flujo del apetito son 5 estaciones con artefacto verificable cada una.",
+   "La revisión anual documenta delta: incumplimientos, recalibración y propuestas específicas.",
+   "La atribución por línea de defensa remedia el eslabón, no castiga al reportante.",
+   "El directorio que gobierna discute el límite en el borde, no ratifica en bloque."
+  ]
+ },
+ {
+  "key": "Lección 2: Aplicación práctica del riesgo — Gobierno, Continuidad del Negocio",
+  "concepts": [
+   [
+    "Componentes obligatorios del PCN",
+    "El plan de continuidad del negocio debe probarse al menos una vez al año mediante ejercicios de simulación [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El PCN mínimo incluye: análisis de impacto al negocio (BIA) con procesos críticos y sus dependencias, estrategias de recuperación con RTO (tiempo objetivo de recuperación) y RPO (punto objetivo de recuperación) por proceso, roles y cadena de escalamiento, procedimientos de comunicación (equipo, clientes, regulador) y plan de retorno a la normalidad.",
+    "La decisión de diseño es la profundidad del BIA: listar «la plataforma» como único proceso crítico es inutilizable; el BIA útil descompone en servicios con dependencias explícitas (switch de pagos, autenticación, base de datos transaccional, conciliación) y asigna RTO/RPO por servicio: pagos RTO 2h/RPO 5min; conciliación RTO 24h/RPO 24h. La inversión en redundancia se justifica por servicio, no por plataforma.",
+    "El BIA de una billetera declara 3 servicios críticos: transferencias (RTO 2h), consulta de saldos (RTO 4h) y conciliación (RTO 24h); la redundancia del switch se prioriza sobre la de conciliación."
+   ],
+   [
+    "El ejercicio anual de simulación",
+    "La prueba anual mediante ejercicios de simulación exige diseño: escenario (caída del switch primario 4 horas), participantes (equipo técnico, operaciones, comunicaciones, dirección), métricas de éxito (RTO efectivo, RPO efectivo, decisiones tomadas) y lecciones aprendidas documentadas con plan de mejora con hitos. Un ejercicio sin métricas es teatro; sin plan de mejora posterior, es gasto.",
+    "El diseño maduro alterna escenarios: técnico (caída de infraestructura), proveedor (caída del SMS OTP), personas (indisponibilidad del equipo clave) y datos (corrupción de réplica). Cada escenario ejercita una estrategia de recuperación distinta; repetir el mismo escenario técnico cada año solo prueba lo que ya funciona.",
+    "El ejercicio 2026 simula la caída del proveedor de SMS OTP: el failover al proveedor secundario toma 11 minutos (RTO efectivo), cero pérdida de datos (RPO 0) y el plan de mejora reduce el failover a 5 minutos."
+   ],
+   [
+    "Estrategias de recuperación RTO/RPO",
+    "El plan debe probarse al menos una vez al año y sus estrategias deben ser proporcionales a la operación [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. Las estrategias se eligen por costo contra exposición: activo-activo (RTO cercano a 0, costo alto), caliente (RTO 15-60 min), tibio (RTO 4-8h) y frío (RTO 24-72h). La selección honesta compara el costo anual de la estrategia contra la exposición del escenario: si la indisponibilidad de 4 horas cuesta PEN 220.000, una réplica caliente con costo anual PEN 95.000 se justifica sola.",
+    "El anti-patrón es el RTO aspiracional: declarar RTO 15 minutos sin la arquitectura que lo soporta. El RTO declarado se valida empíricamente en el ejercicio anual; si el ejercicio mide 47 minutos, el PCN se corrige (arquitectura o cifra), nunca se archiva el resultado incómodo.",
+    "El ejercicio mide RTO efectivo 47 min contra 15 declarado; el comité aprueba inversión en failover automático y ajusta el RTO declarado a 20 min como transición honesta."
+   ]
+  ],
+  "practical": [
+   "El procedimiento diseña y ejecuta el ejercicio anual de simulación con métricas y plan de mejora.",
+   [
+    "Seleccionar el escenario del año alternando tipo (técnico, proveedor, personas, datos).",
+    "Definir participantes, métricas de éxito y criterios de parada.",
+    "Ejecutar la simulación y medir RTO/RPO efectivos.",
+    "Documentar lecciones aprendidas y plan de mejora con hitos; actualizar el PCN."
+   ],
+   "# ejercicio anual de simulacion (metricas y resultado)\nejercicio_2026 = {\n  \"escenario\": \"caida_proveedor_sms_otp\",\n  \"tipo\": \"proveedor\",\n  \"participantes\": [\"plataforma\", \"operaciones\", \"comunicaciones\", \"direccion\"],\n  \"metricas\": {\n    \"rto_declarado_min\": 15,\n    \"rto_efectivo_min\": 11,\n    \"rpo_efectivo_min\": 0,\n    \"decisiones\": [\"failover_manual_aprobado\", \"comunicado_clientes\"],\n  },\n  \"lecciones\": [\"failover manual tarda 6 min en aprobacion\"],\n  \"plan_mejora\": {\"accion\": \"failover_automatico\", \"hito\": \"2027-01-31\"},\n}\n# completa: validar que el PCN se actualiza si rto_efectivo > declarado",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Ejercicio sin métricas",
+    "simulaciones que verifican «que todo salió bien» sin medir",
+    "sin RTO/RPO efectivos medidos; sin plan de mejora con hitos; PCN sin actualizar tras el ejercicio"
+   ],
+   [
+    "RTO aspiracional",
+    "cifras declaradas sin arquitectura que las soporte",
+    "RTO declarado 15 min con failover manual; ejercicio mide 3-5 veces lo declarado y el resultado se archiva"
+   ],
+   [
+    "Mismo escenario todos los años",
+    "ejercicios que solo prueban lo que ya funciona",
+    "4 años del mismo escenario técnico; estrategias de proveedor, personas y datos nunca ejercitadas"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana de pagos ejecutó su ejercicio anual 2026 con el escenario de caída del proveedor de SMS OTP: el failover al secundario tomó 11 minutos con RPO cero, la lección identificada (aprobación manual de 6 minutos) generó el plan de failover automático con hito trimestral, y el acta del ejercicio se incorporó al expediente que la SBS revisó sin observaciones.",
+  "mermaid": "graph TD\n  A[Seleccion escenario] --> B[Definir metricas y criterios]\n  B --> C[Ejecutar simulacion]\n  C --> D[Medir RTO/RPO efectivos]\n  D --> E{Cumple declarado?}\n  E -->|si| F[Lecciones y plan de mejora]\n  E -->|no| G[Corregir PCN: arquitectura o cifra]\n  G --> F\n  F --> H[Acta al expediente]",
+  "exercise": [
+   "Diseño del ejercicio anual de simulación",
+   [
+    "Selecciona el escenario del año con la rotación de tipos.",
+    "Define participantes, métricas y criterios de parada.",
+    "Mide RTO/RPO efectivos y compáralos contra los declarados.",
+    "Completa el esqueleto Python que decide la corrección del PCN."
+   ],
+   "# completa esta funcion: correccion del PCN tras el ejercicio\ndef correccion_pcn(ejercicio: dict) -> str:\n    \"\"\"Devuelve 'ok' si rto_efectivo <= declarado; 'ajustar_cifra' si\n    la arquitectura lo soporta; 'invertir_arquitectura' si no.\"\"\"\n    # completar: comparar efectivo vs declarado con soporte\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "El escenario rota por tipo (técnico, proveedor, personas, datos).",
+   "Las métricas incluyen RTO/RPO efectivos medidos, no impresiones.",
+   "El RTO declarado se valida contra el efectivo y el PCN se corrige si falla.",
+   "El plan de mejora tiene hitos y responsable."
+  ],
+  "takeaways": [
+   "El PCN son 5 componentes: BIA por servicio, estrategias RTO/RPO, roles, comunicaciones y retorno.",
+   "El ejercicio anual mide RTO/RPO efectivos y rota el tipo de escenario.",
+   "El RTO declarado se valida empíricamente; el resultado incómodo corrige el plan, no se archiva.",
+   "La estrategia de recuperación se elige comparando costo anual contra exposición del escenario."
+  ]
+ },
+ {
+  "key": "Lección 3: Análisis y medición del riesgo — Gobierno, Continuidad del Negocio",
+  "concepts": [
+   [
+    "El riesgo de ciberataques en las estadísticas",
+    "Los reportes de supervisión destacan que el riesgo tecnológico es la categoría con mayor crecimiento de incidentes [https://www.gob.pe/institucion/sbs/informes-publicaciones]. El análisis de las estadísticas del sistema financiero peruano muestra el patrón: phishing y compromiso de credenciales dominan el volumen, mientras los ataques de ransomware y compromiso de proveedores dominan la severidad. Para una fintech, la lectura práctica es doble: los controles de identidad (MFA, monitoreo de sesiones) atacan el volumen; la segmentación y los planes de recuperación atacan la severidad.",
+    "El error analítico es tratar el ciberriesgo como una sola cosa: la matriz debe separar al menos cuatro eventos atómicos (phishing a clientes, compromiso de credenciales interno, ransomware, denegación de servicio) con probabilidad, impacto y controles distintos. Las estadísticas del regulador alimentan las anclas de probabilidad: la frecuencia observada del sector ajusta la calificación propia.",
+    "La matriz de una fintech separa «phishing a clientes» (P=5, I=2, control MFA) de «ransomware en infraestructura» (P=2, I=5, control segmentación con copias inmutables); las estadísticas SBS sustentan el ancla de probabilidad del primero."
+   ],
+   [
+    "El contenido de los reportes periódicos al regulador",
+    "Las fintechs bajo régimen de supervisión deben presentar reportes periódicos a la SBS [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El análisis del contenido exige examinar tres planos: qué se reporta (eventos, KRIs, brechas, evidencias), con qué calidad (cifras trazables al registro, hash de integridad) y con qué gobernanza (responsable, revisión, versión). El reporte es la interfaz pública del sistema de gestión: la SBS lo usa para calibrar la intensidad de supervisión.",
+    "La decisión de diseño es el motor del reporte: manual (hoja de cálculo), semiautomático (consultas con ensamblado manual) o automatizado (cadena de generación con hash). El costo de cada nivel decrece y la calidad crece; el nivel correcto depende del volumen: con menos de 10 eventos por trimestre, semiautomático basta; con decenas mensuales, automatizado es la única opción sostenible.",
+    "El reporte trimestral de una fintech con 41 eventos se ensambla por consultas al registro con hash SHA-256; el responsable firma y el expediente conserva la versión entregada."
+   ],
+   [
+    "Preparación para inspección: el expediente navegable",
+    "La SBS puede solicitar la remediación de las brechas detectadas en las inspecciones [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. La preparación para inspección se mide en tiempo de respuesta: un expediente navegable permite responder cualquier solicitud (acta de apetito, matriz, KRIs, incidentes, PCN) en menos de 48 horas. El expediente se organiza por obligación: cada carpeta contiene la norma, el artefacto que la cumple, la evidencia y el dueño.",
+    "El anti-patrón es el expediente-cajón: carpetas por año o por área que obligan al inspector a reconstruir la lógica. El expediente por obligación replica la lógica del inspector: entra por la norma, encuentra el artefacto y su evidencia. La preparación se prueba con simulacros internos: pedir un documento aleatorio y medir el tiempo de entrega.",
+    "El simulacro interno de una fintech pide el acta de revisión anual del apetito y la evidencia del ejercicio PCN 2026; ambos se entregan en 3 horas; el hallazgo: el registro de eventos necesita índice por obligación."
+   ]
+  ],
+  "practical": [
+   "El procedimiento analiza las estadísticas de ciberriesgo, examina el motor de reporte y monta el expediente navegable.",
+   [
+    "Separar el ciberriesgo en 4 eventos atómicos con anclas sustentadas en estadísticas del sector.",
+    "Evaluar el motor de reporte actual (manual, semiautomático, automatizado) contra el volumen de eventos.",
+    "Reorganizar el expediente por obligación con norma, artefacto, evidencia y dueño.",
+    "Ejecutar un simulacro interno midiendo tiempo de respuesta por solicitud."
+   ],
+   "# expediente navegable por obligacion\nexpediente = {\n  \"OBL-383-001\": {\n    \"norma\": \"Res. SBS 383-2015 Cap. II\",\n    \"artefacto\": \"POL-RIESGOS-01 v3\",\n    \"evidencia\": [\"acta_directorio_2026-02.pdf\", \"revision_anual_delta.pdf\"],\n    \"dueno\": \"oficial_riesgos\",\n  },\n  \"OBL-PCN-001\": {\n    \"norma\": \"Res. SBS 383-2015 (prueba anual PCN)\",\n    \"artefacto\": \"PCN v4\",\n    \"evidencia\": [\"acta_ejercicio_2026.pdf\", \"plan_mejora_hito_2027-01.pdf\"],\n    \"dueno\": \"lider_plataforma\",\n  },\n  # completa: OBL-REP-001 reporte periodico con su evidencia con hash\n}",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Ciberriesgo como evento único",
+    "matrices con una sola fila de ciberriesgo",
+    "controles mezclados (MFA con segmentación); anclas imposibles; remediación sin objetivo"
+   ],
+   [
+    "Reporte 100 por ciento manual con volumen alto",
+    "ensamblado por hoja de cálculo con decenas de eventos mensuales",
+    "errores de consolidación; versiones múltiples; responsable sin tiempo para revisar calidad"
+   ],
+   [
+    "Expediente organizado por año o área",
+    "carpetas que replican la estructura interna, no la del inspector",
+    "solicitudes de la SBS que toman semanas; simulacros internos nunca ejecutados"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana analizó las estadísticas del sector y separó su ciberriesgo en cuatro eventos atómicos con anclas sustentadas; reorganizó su expediente por obligación y ejecutó dos simulacros internos: el tiempo de respuesta a solicitudes documentales bajó de 9 días a 36 horas, y la inspección SBS de 2026 cerró sin requerimientos de remediación documental.",
+  "mermaid": "graph LR\n  A[Estadisticas SBS] --> B[Anclas de probabilidad]\n  B --> C[4 eventos atomicos de ciberriesgo]\n  C --> D[Motor de reporte segun volumen]\n  D --> E[Reporte con hash]\n  E --> F[Expediente por obligacion]\n  F --> G[Simulacro interno menor a 48h]",
+  "exercise": [
+   "Expediente navegable por obligación",
+   [
+    "Reorganiza las 10 obligaciones del enunciado con norma, artefacto, evidencia y dueño.",
+    "Separa el ciberriesgo en 4 eventos atómicos con anclas.",
+    "Evalúa el motor de reporte contra el volumen de eventos.",
+    "Completa el esqueleto Python del simulacro con tiempo medido."
+   ],
+   "# completa esta funcion: simulacro de inspeccion\ndef simulacro_expediente(tiempos_h: list) -> dict:\n    \"\"\"Clasifica tiempos de entrega en horas. Devuelve un dict con\n    pct_menos_48h y pct_mas_120h (5 dias) como porcentajes.\"\"\"\n    # completar: clasificar tiempos y devolver porcentajes\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "Cada obligación tiene norma, artefacto, evidencia y dueño en una sola carpeta.",
+   "El ciberriesgo queda separado en 4 eventos atómicos con anclas sustentadas.",
+   "El motor de reporte se justifica contra el volumen de eventos.",
+   "El simulacro mide tiempos y el porcentaje menor a 48 horas es la meta."
+  ],
+  "takeaways": [
+   "El ciberriesgo son al menos 4 eventos atómicos: el volumen (phishing) y la severidad (ransomware) se controlan distinto.",
+   "Las estadísticas del regulador sustentan las anclas de probabilidad del sector.",
+   "El motor del reporte (manual, semiautomático o automatizado) se elige por volumen de eventos.",
+   "El expediente se organiza por obligación y se prueba con simulacros menores a 48 horas."
+  ]
+ },
+ {
+  "key": "Lección 4: Evaluación integradora del riesgo — Gobierno, Continuidad del Negocio",
+  "concepts": [
+   [
+    "El expediente de cumplimiento auditable",
+    "El sistema de gestión debe permitir que la SBS solicite y verifique la remediación de brechas y el estado del sistema completo [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El expediente de cumplimiento integrador compila la matriz de riesgos, el apetito aprobado por el directorio y el plan de continuidad del negocio probado, junto con el inventario de obligaciones y la serie de reportes. «Auditable» significa tres cosas: completo (toda obligación tiene artefacto), trazable (toda cifra regenerable desde el registro) y versionado (toda decisión tiene acta y fecha).",
+    "La decisión de diseño es la compilación: un expediente vivo (carpetas por obligación actualizadas al usar) contra un expediente-proyecto (armado antes de la inspección). El vivo responde en horas y envejece bien; el proyecto responde en semanas y caduca al día siguiente. La práctica es el expediente vivo con revisión de completitud trimestral automatizada.",
+    "El expediente vivo de una fintech: 38 carpetas por obligación, 36 completas, 2 con plan; la revisión trimestral automatizada detecta la carpeta desactualizada antes que el inspector."
+   ],
+   [
+    "El informe ejecutivo para el directorio",
+    "El directorio aprueba el apetito y supervisa el sistema [https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015]. El informe ejecutivo de cierre sintetiza el estado en una página: semáforo de los 6 límites del apetito con tendencia, los 3 riesgos principales con su plan, el estado del PCN (último ejercicio, RTO efectivo) y las 3 decisiones que se piden al directorio. El informe no repite el tablero: interpreta, prioriza y pide.",
+    "El anti-patrón es el informe-resumen de 20 páginas: el directorio deja de leerlo y las decisiones se toman fuera de sesión. La disciplina de una página fuerza prioridad; el anexo técnico queda para la segunda línea. La redacción ejecutiva usa la fórmula: estado (verde, ámbar o rojo), causa (una línea), acción pedida (con plazo y responsable propuesto).",
+    "El informe de cierre declara: límite de fraude en ámbar con tendencia de 18 por ciento al alza, plan de refuerzo MFA en curso, PCN probado con RTO de 11 minutos; se piden 2 decisiones: presupuesto de failover automático y aprobación del índice de brechas."
+   ],
+   [
+    "Valoración de la preparación global para inspección",
+    "La SBS ejerce su potestad de inspección sobre el sistema completo y puede solicitar la remediación de las brechas detectadas [https://www.sbs.gob.pe/normativas/ley-31143]. La valoración de preparación integra: expediente (completo, trazable, versionado), gobierno (apetito con flujo y delta, actas), medición (matriz con anclas, KRIs calibrados, escenarios recalibrados), continuidad (PCN probado con métricas) y respuesta (simulacros menores a 48 horas). Las cinco dimensiones usan mínimos bloqueantes: expediente y gobierno son puertas.",
+    "La valoración honesta declara reservas: «preparación alta con reserva documental» cuando 2 obligaciones tienen plan pero no evidencia cerrada. La reserva explícita protege a la organización: la SBS valora la autoevaluación veraz y sanciona la declaración inflada. La valoración se recalifica tras cada hito del plan de mejora, no solo anualmente.",
+    "La valoración de una fintech: expediente 36 de 38 (puerta pasa con reservas), gobierno alto, medición media (escenarios en recalibración), PCN probado, respuesta en 36 horas: preparación alta con reservas documentadas y plan vigente."
+   ]
+  ],
+  "practical": [
+   "El procedimiento compila el expediente integrador y redacta el informe ejecutivo de cierre con decisiones.",
+   [
+    "Compilar el expediente vivo: 38 carpetas por obligación con artefacto y evidencia.",
+    "Redactar el informe ejecutivo de una página: semáforo, 3 riesgos, PCN, 3 decisiones.",
+    "Valorar la preparación global con las 5 dimensiones y mínimos bloqueantes.",
+    "Recalificar la valoración con los hitos del plan de mejora."
+   ],
+   "# informe ejecutivo (una pagina, estructurado)\ninforme_cierre = {\n  \"limites_apetito\": [\n    {\"limite\": \"perdida_anual_fraude\", \"estado\": \"ambar\", \"tendencia\": \"+18%\",\n     \"causa\": \"pico intentos QR\", \"accion\": \"refuerzo MFA (en curso, hito 15d)\"},\n  ],\n  \"riesgos_principales\": [\n    {\"evento\": \"phishing_masivo\", \"exposicion\": \"P5xI2\", \"plan\": \"limite_dispositivo\"},\n  ],\n  \"pcn\": {\"ultimo_ejercicio\": \"2026-10\", \"rto_efectivo_min\": 11},\n  \"decisiones\": [\n    \"presupuesto_failover_automatico\",\n    \"aprobacion_indice_brechas_v2\",\n    # completa: la tercera decision del cierre\n  ],\n}",
+   "python"
+  ],
+  "mistakes": [
+   [
+    "Informe-resumen de 20 páginas",
+    "informes que replican el tablero con más palabras",
+    "decisiones tomadas fuera de sesión; directorio que no lee; pedidos sin plazo ni responsable"
+   ],
+   [
+    "Expediente-proyecto pre-inspección",
+    "compilación armada semanas antes de la visita",
+    "cifras no regenerables; versiones múltiples; caduca al cerrar la inspección"
+   ],
+   [
+    "Valoración inflada sin reservas",
+    "autoevaluaciones altas con obligaciones abiertas",
+    "declaración sin reserva documental; la SBS contrasta y sanciona la discrepancia"
+   ]
+  ],
+  "caseStudy": "Una fintech peruana cerró su ciclo anual con el expediente vivo (38 carpetas, 36 completas), el informe ejecutivo de una página con 2 decisiones concretas y la valoración alta con reservas documentadas; seis meses después, la inspección SBS tomó 36 horas en verificar lo pedido, no encontró discrepancias entre lo declarado y lo evidenciable, y el plan de las 2 obligaciones restantes quedó en seguimiento ordinario.",
+  "mermaid": "graph TD\n  A[Matriz + apetito + PCN + obligaciones] --> B[Expediente vivo por obligacion]\n  B --> C{Completo, trazable, versionado?}\n  C -->|si| D[Informe ejecutivo 1 pagina]\n  C -->|no| E[Plan con hitos]\n  E --> D\n  D --> F[Valoracion 5 dimensiones con puertas]\n  F --> G[Preparacion global con reservas explicitas]\n  G --> H[Recalificacion por hito]",
+  "exercise": [
+   "Informe ejecutivo de cierre del programa",
+   [
+    "Compila el expediente vivo con las 10 obligaciones del caso.",
+    "Redacta el informe de una página con semáforo, riesgos, PCN y decisiones.",
+    "Valora la preparación global con las 5 dimensiones y puertas bloqueantes.",
+    "Completa el esqueleto Python que valida el informe."
+   ],
+   "# completa esta funcion: valida el informe ejecutivo\ndef informe_valido(informe: dict) -> bool:\n    \"\"\"True si hay hasta 8 limites con estado, tendencia, causa y accion;\n    riesgos con plan; pcn con rto_efectivo; y entre 2 y 3 decisiones.\"\"\"\n    # completar: validar estructura y completitud\n    ...",
+   "python"
+  ],
+  "rubric": [
+   "El expediente es vivo: completo, trazable y versionado al momento de usar.",
+   "El informe cabe en una página y pide 2-3 decisiones con plazo.",
+   "La valoración declara reservas explícitas cuando hay obligaciones abiertas.",
+   "La recalificación ocurre por hito del plan, no solo anualmente."
+  ],
+  "takeaways": [
+   "El expediente integrador es vivo y por obligación: responde en horas y no caduca.",
+   "El informe ejecutivo interpreta, prioriza y pide: una página, 2-3 decisiones.",
+   "La valoración de preparación usa 5 dimensiones con puertas bloqueantes y reservas explícitas.",
+   "La autoevaluación veraz protege; la inflada sanciona."
+  ]
+ }
+]

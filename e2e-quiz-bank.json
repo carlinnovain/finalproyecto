@@ -1,0 +1,434 @@
+[
+ {
+  "objectiveId": "obj-m1l1-01",
+  "question": "El equipo de cumplimiento de una fintech peruana recién registrada ante la SBS prepara su primer inventario de obligaciones y debe decidir de dónde partir. Con la Resolución SBS N° 383-2015 a la vista, ¿qué conjunto de procesos debe articular ese inventario para que sea conforme?",
+  "options": [
+   "Los cinco procesos encadenados del reglamento: identificar, medir, monitorear, controlar y reportar los riesgos",
+   "Solo los procesos de reporte al regulador, porque el resto es interno y no auditable",
+   "Un proceso único de auditoría anual que consolide todo el sistema al cierre del ejercicio",
+   "Los procesos comerciales de la fintech: adquisición de clientes y originación de créditos"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio conforme es la cadena completa del reglamento: identificar, medir, monitorear, controlar y reportar, porque la Resolución SBS N° 383-2015 exige un sistema integral documentado y auditable en cada proceso. La opción de reporte único falla porque deja cuatro procesos sin evidencia; la auditoría anual falla porque el monitoreo debe ser continuo, no anual; y los procesos comerciales no son procesos de gestión de riesgos. Se admite el trade-off: articular cinco procesos cuesta más esfuerzo inicial que un reporte único, pero sin ellos la inspección encuentra brechas sistémicas."
+ },
+ {
+  "objectiveId": "obj-m1l1-02",
+  "question": "Una startup de pagos evaluó dos caminos ante la SBS: operar dentro del sandbox regulatorio de la Ley N° 31143 con límites de volumen, o solicitar autorización de funcionamiento plena. Si su prioridad es prestar el servicio regulado sin restricciones de clientes, ¿qué camino resulta más apropiado y por qué criterio?",
+  "options": [
+   "Solicitar la autorización de funcionamiento, porque solo ella habilita el servicio regulado sin las restricciones del sandbox",
+   "Operar en el sandbox indefinidamente, porque la Ley N° 31143 no exige autorización para ningún servicio",
+   "Inscribirse solo en el registro administrativo, porque el registro equivale a la autorización",
+   "No solicitar nada, porque los servicios financieros digitales quedan fuera del perímetro de la SBS"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio decisivo es el perímetro regulatorio del servicio: la Ley N° 31143 exige autorización para prestar servicios financieros regulados, y el sandbox limita clientes y servicios, de modo que la autorización plena es el único camino sin restricciones. El sandbox indefinido falla porque la ley lo concibe como etapa acotada; el registro no equivale a autorización porque son figuras distintas; y la ausencia total de trámite deja la operación fuera de la ley. Trade-off admitido: la autorización multiplica las obligaciones de gestión de riesgos frente al sandbox."
+ },
+ {
+  "objectiveId": "obj-m1l1-03",
+  "question": "En una fintech supervisada, el gerente de operaciones (primera línea) propone aprobar transacciones uno a uno, el área de cumplimiento se ofrece a ejecutar esa aprobación, y auditoría interna quiere diseñar la política de límites. Para que el modelo de tres líneas de defensa funcione, ¿qué distribución de responsabilidades resulta más apropiada?",
+  "options": [
+   "Primera línea opera y controla el riesgo; segunda línea diseña política, mide y desafía; tercera línea asegura de forma independiente",
+   "Segunda línea aprueba transacciones uno a uno para concentrar el control en el especialista",
+   "Tercera línea diseña las políticas porque es la más independiente de las tres",
+   "Directorio opera los controles diarios porque es la máxima autoridad del gobierno corporativo"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es la independencia de cada línea: la primera línea es dueña y controla el riesgo operativo; la segunda mide y desafía sin ejecutar; la tercera asegura sin diseñar ni operar, porque así cada eslabón conserva su función de control sobre los demás. La segunda línea aprobando transacciones elimina el desafío independiente; la tercera diseñando política pierde su independencia de aseguramiento; y el directorio gobierna el apetito, no opera controles diarios. Trade-off: separar líneas exige más coordinación, pero sin separación el modelo colapsa en una sola línea sobrecargada."
+ },
+ {
+  "objectiveId": "obj-m1l2-04",
+  "question": "Una billetera digital sufrió un intento de fraude externo vía ingeniería social sobre pagos QR interoperables: el atacante fingió ser soporte y pidió el código MFA. Supón que debes registrar el evento con la taxonomía de la SBS. ¿Qué registro resulta más apropiado según el árbol de decisión (intención → origen → efecto)?",
+  "options": [
+   "Fraude externo, con pérdida evitada, monto intentado y el control que lo detectó (autenticación multifactor)",
+   "Riesgo tecnológico, porque el ataque ocurrió a través del canal digital de la billetera",
+   "Evento operativo genérico sin categoría, porque el intento no produjo pérdida real",
+   "Fraude interno, porque el código MFA llegó al teléfono del propio cliente"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio del árbol de decisión es la intención dolosa del actor externo dirigida al cliente: eso califica el evento como fraude externo, y el registro debe conservar pérdida evitada, monto intentado y control detectado porque la taxonomía SBS exige trazabilidad completa. La opción tecnológica confunde el canal con el evento; el registro sin categoría contamina el reporte con eventos imposibles de agregar; y el fraude interno exige un actor interno, no un atacante externo. Trade-off: registrar pérdidas evitadas exige estimar montos, pero sin ellas el near-miss pierde valor predictivo."
+ },
+ {
+  "objectiveId": "obj-m1l2-05",
+  "question": "El equipo de legal de una fintech explica ante el directorio por qué no basta con estar inscrita para operar servicios regulados. Según la Ley N° 31143, ¿qué descripción del régimen resulta correcta?",
+  "options": [
+   "El registro es la inscripción administrativa para operar, mientras la autorización es el permiso para prestar el servicio regulado, y ambas figuras son distintas",
+   "El registro y la autorización son sinónimos que la ley usa indistintamente según el tamaño de la empresa",
+   "La autorización se obtiene automáticamente al completar el registro en el portal de la SBS",
+   "Ni el registro ni la autorización aplican a las empresas de servicios financieros digitales"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es la literalidad de la Ley N° 31143: regula los servicios financieros digitales y distingue el registro (inscripción administrativa) de la autorización (permiso para el servicio regulado), porque confundirlas lleva a operar servicios sin el permiso exigido. Las opciones de sinónimo y de obtención automática contradicen la letra de la ley; y la última opción invierte el perímetro regulatorio, que existe precisamente para esos servicios. Trade-off: mantener ambas figuras separadas exige más trámites, pero es la única lectura supervisable."
+ },
+ {
+  "objectiveId": "obj-m1l2-06",
+  "question": "El comité de riesgos de una fintech debe juzgar cuál de cuatro explicaciones sobre la matriz de riesgos exigida por la Resolución SBS N° 383-2015 es la correcta para presentarse a la inspección. Tomando como criterio la exigencia reglamentaria de documentar probabilidad e impacto, ¿qué explicación resulta más apropiada?",
+  "options": [
+   "La matriz debe documentar la probabilidad e impacto de cada evento, porque esa doble calificación es la base del sistema integral de gestión de riesgos",
+   "La matriz es una lámina de presentación del directorio y no requiere calificaciones documentadas",
+   "La matriz documenta solo el impacto, porque la probabilidad se infiere del historial y no se consigna",
+   "La matriz documenta solo las pérdidas realizadas del último trimestre cerrado"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio reglamentario es explícito: la Resolución SBS N° 383-2015 requiere que la matriz documente probabilidad e impacto de cada evento, porque ambas dimensiones sustentan la priorización, los KRIs y la remediación. La lámina sin calificaciones no es auditable; la matriz a media dimensión rompe la priorización (un evento crónico y uno severo quedarían indistinguibles); y el historial de pérdidas es un insumo, no la matriz. Trade-off: calificar dos dimensiones por cada evento multiplica el trabajo, pero es lo único que permite gobernar riesgos asimétricos."
+ },
+ {
+  "objectiveId": "obj-m1l3-07",
+  "question": "Una fintech con solo 14 meses de operación debe describir ante su directorio cómo medirá sus riesgos operacionales el próximo año. Con la serie histórica aún corta, ¿qué descripción del enfoque resulta más apropiada según la práctica de supervisión?",
+  "options": [
+   "Comenzar con matrices de calor cualitativas con escalas ancla, porque con menos de dos años de serie histórica los escenarios cuantitativos serían especulación",
+   "Construir de inmediato 100 escenarios de pérdida cuantitativos para adelantarse al requisito",
+   "No medir nada el primer año y esperar a acumular tres años de eventos",
+   "Copiar las matrices de calor de la competencia porque las escalas son universales"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es la honestidad estadística: con menos de dos años de serie histórica, la matriz cualitativa con escalas ancla es el enfoque defendible, porque los escenarios cuantitativos sin datos son ficción numérica que la SBS detecta. Los 100 escenarios inmediatos fallan por falta de calibración; la espera pasiva deja a la entidad sin medición exigible; y copiar escalas ajenas rompe la proporcionalidad al tamaño y complejidad propios. Trade-off: la matriz cualitativa distingue menos que un modelo cuantitativo, pero es la única base honesta a esa madurez."
+ },
+ {
+  "objectiveId": "obj-m1l3-08",
+  "question": "Una fintech de créditos digitales va a montar su primer conjunto de escenarios de pérdida severa y debe decidir cómo calibrarlos. Supón que dispones de su registro de eventos con 210 incidentes de phishing en 15 meses. ¿Qué calibración resulta más apropiada para el supuesto de frecuencia del escenario «phishing masivo»?",
+  "options": [
+   "Recalibrar la frecuencia contra la serie histórica propia (14 eventos/mes), porque el supuesto debe reflejar la operación real y no una cifra importada",
+   "Mantener el supuesto original de 50 eventos/año aunque la historia muestre 210 en 15 meses, para no alarmar al directorio",
+   "Usar la frecuencia promedio del sector financiero publicada por la competencia",
+   "Eliminar el supuesto de frecuencia y declarar solo la severidad, porque la frecuencia es impredecible"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de calibración es la serie histórica propia: si el escenario estimaba 50 eventos anuales y el registro muestra 210 en 15 meses, el supuesto está desactualizado por más del doble y debe recalibrarse, porque un límite de apetito apoyado en una frecuencia ficticia no gobierna nada. Mantener la cifra por imagen falla la honestidad del sistema; el promedio sectorial ignora el perfil propio del canal; y quitar la frecuencia deja la exposición sin calcular. Trade-off: recalibrar puede elevar la exposición reportada, pero es la única cifra defendible ante la inspección."
+ },
+ {
+  "objectiveId": "obj-m1l3-09",
+  "question": "El comité debe juzgar la suficiencia de la medición de riesgos de una fintech que presenta: matriz con anclas actualizada, KRIs calibrados, y escenarios sin recalibrar desde hace dos años. Con el criterio de las tres pruebas (cobertura, calibración, acción), ¿qué valoración resulta más apropiada?",
+  "options": [
+   "La medición es insuficiente, porque falla la prueba de calibración: los escenarios desactualizados no pueden sostener el apetito aunque la matriz sea excelente",
+   "La medición es suficiente, porque la matriz con anclas y los KRIs calibrados compensan cualquier desactualización de escenarios",
+   "La medición es suficiente si el tablero se ve completo, porque la presentación es lo que la SBS evalúa",
+   "La suficiencia no puede valorarse sin una encuesta de percepción del equipo"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de suficiencia son las tres pruebas encadenadas: cobertura por categoría, calibración contra la historia y acción sobre el apetito; la cadena se rompe por su eslabón más débil, y los escenarios sin recalibrar rompen la calibración, porque el apetito cuantitativo queda apoyado en supuestos vencidos. La compensación por matriz excelente ignora que la cadena es conjuntiva; el tablero completo es presentación, no medición; y la encuesta de percepción mide clima, no suficiencia estadística. Trade-off: declarar la insuficiencia obliga a invertir en recalibración, pero es la única valoración que sobrevive una inspección."
+ },
+ {
+  "objectiveId": "obj-m1l4-10",
+  "question": "El directorio de una fintech pide al área legal que describa las consecuencias del incumplimiento normativo según la Ley N° 31143. ¿Qué descripción resulta correcta para incluirla en la política de sanciones?",
+  "options": [
+   "Las sanciones por incumplimiento incluyen multas e incluso la cancelación de la autorización, porque la ley gradúa la potestad sancionadora según la gravedad",
+   "La única consecuencia es una carta de advertencia, porque la ley no contempla multas para fintechs",
+   "Las consecuencias son exclusivamente reputacionales, sin efectos sobre la autorización",
+   "Las multas solo aplican a los bancos tradicionales, no a las empresas de servicios financieros digitales"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es el régimen sancionador de la Ley N° 31143: multas y hasta la cancelación de la autorización, porque la potestad de la SBS se gradúa por gravedad e ingresos y eso debe reflejarse en la política interna. La advertencia única, la consecuencia solo reputacional y la exclusión de fintechs contradicen la letra de la ley. Trade-off: una política que reconoce la cancelación como riesgo máximo incomoda al directorio, pero es la base para presupuestar la remediación con seriedad."
+ },
+ {
+  "objectiveId": "obj-m1l4-11",
+  "question": "El analista de una billetera digital va a registrar un ciberataque de phishing bloqueado por MFA en la plataforma de riesgos. Supón que el intento no produjo pérdida real pero el monto intentado fue PEN 12.500. Según la práctica de registro con umbrales (near-miss con pérdida potencial > PEN 18.000 y pérdida real > PEN 3.700), ¿qué acción resulta más apropiada?",
+  "options": [
+   "Registrar el evento como near-miss con pérdida evitada de PEN 12.500, control detectado y evidencia adjunta, porque el registro alimenta los KRIs aunque no cruce el umbral de reporte",
+   "Omitir el registro porque PEN 12.500 evitados están por debajo del umbral de reporte",
+   "Registrarlo como pérdida real de PEN 12.500 para que el evento pese en el tablero",
+   "Esperar a que se acumulen 10 intentos similares y registrar el lote como un solo evento"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio operativo es que el registro interno y el umbral de reporte son cosas distintas: el near-miss se registra siempre con pérdida evitada, control detectado y evidencia, porque su valor es predictivo para los KRIs, aunque el monto no cruce el umbral de reporte al regulador. Omitirlo destruye la serie histórica; inflarlo como pérdida real corrompe la contabilidad de eventos; y agrupar intentos en un lote pierde la trazabilidad por intento que exige la taxonomía. Trade-off: registrar todo lo evitado genera más trabajo de curaduría, pero sin near-miss el KRI de fraude queda ciego."
+ },
+ {
+  "objectiveId": "obj-m1l4-12",
+  "question": "El comité de riesgos debe juzgar la cultura de riesgo de dos equipos con las mismas encuestas de percepción favorables. Equipo A: 8.4 near-miss reportados por colaborador al año y escalado medio de 47 minutos. Equipo B: 0.3 near-miss por colaborador y escalado semanal. Según el criterio de conductas observables, ¿qué valoración resulta más apropiada?",
+  "options": [
+   "El equipo A tiene mejor cultura de riesgo, porque reporta más near-miss y escala más rápido, y esas conductas son la evidencia real de cultura",
+   "Ambos equipos tienen la misma cultura porque las encuestas de percepción son idénticas",
+   "El equipo B tiene mejor cultura porque reportar menos incidentes indica menos problemas",
+   "La cultura no puede valorarse y debe excluirse del informe al directorio"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio son las conductas observables, no la percepción: la tasa de near-miss reportado y el tiempo de escalado miden si la organización castiga el silencio o el reporte, porque la SBS identifica la cultura como factor crítico de eficacia del sistema. Igualar por encuesta ignora que la percepción mide cortesía; premiar el subreporte confunde silencio con salud; y excluir la cultura del informe deja sin gobernar el factor crítico. Trade-off: el equipo A genera más eventos que procesar, pero cada near-miss es información preventiva que el equipo B enterró."
+ },
+ {
+  "objectiveId": "obj-m2l1-13",
+  "question": "La gerencia de una billetera digital va a construir su primera matriz de riesgos y discute la unidad de análisis. Supón que la fintech tiene 47 eventos atómicos identificados. ¿Qué estructura de matriz resulta más apropiada según la práctica regulatoria peruana?",
+  "options": [
+   "Filas por evento atómico agrupadas por categoría SBS, con versión de directorio top 15 por exposición y detalle completo para la segunda línea",
+   "Una sola fila por categoría SBS (4 filas), porque el directorio solo puede leer matrices pequeñas",
+   "Filas por producto comercial de la fintech, sin referencia a categorías SBS",
+   "Dos matrices separadas: una para el directorio y otra distinta para la SBS, con calificaciones diferentes"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es que la matriz es un registro vivo operativo: el evento atómico es la unidad que permite dueño, control y remediación, agrupado por categoría SBS para el reporte, con el top 15 por exposición para el directorio, porque así una sola fuente alimenta a ambas audiencias. Las 4 filas por categoría no permiten remediación; las filas por producto rompen la taxonomía del regulador; y las dos matrices con calificaciones distintas garantizan contradicciones en la inspección. Trade-off: 47 filas exigen curaduría, pero es el único diseño donde cada riesgo tiene dueño y plan."
+ },
+ {
+  "objectiveId": "obj-m2l1-14",
+  "question": "El oficial de riesgos de una fintech debe describir ante el directorio por qué la matriz califica con escalas ancla y no con juicios libres. ¿Qué descripción del papel de las anclas resulta correcta?",
+  "options": [
+   "Las anclas convierten la calificación en una verificación contra datos (por ejemplo, probabilidad 3 = 1-3 eventos por trimestre), porque hacen la matriz reproducible entre evaluadores y sesiones",
+   "Las anclas son decorativas y la calificación puede mantenerse subjetiva sin pérdida de calidad",
+   "Las anclas sustituyen la discusión del comité, porque basta leer la escala y tachar la fila",
+   "Las anclas solo aplican al impacto, porque la probabilidad se mide con un modelo estadístico externo"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es la reproducibilidad: las anclas traducen cada nivel en un dato verificable (eventos por trimestre, rango de pérdida en PEN), porque sin anclas dos evaluadores califican distinto y la matriz pierde trazabilidad. La decoración ignora que el comité debate datos con anclas y opiniones sin ellas; la sustitución del comité confunde la calificación con el juicio de priorización; y la asimetría impacto/probabilidad rompe la matriz completa. Trade-off: definir anclas exige acordar rangos al inicio, pero es la única forma de auditar calificaciones a posteriori."
+ },
+ {
+  "objectiveId": "obj-m2l1-15",
+  "question": "En la sesión de calificación, el líder de plataforma propone calificar «disponibilidad del switch de pagos» con P=3, pero el área de riesgos objeta con los datos del registro: 5 incidentes el último trimestre, dos de ellos con interrupción al cliente. Según el análisis de datos contra anclas, ¿qué contraste resulta más apropiado como base de la decisión del comité?",
+  "options": [
+   "Contrastar la propuesta P=3 con el registro de incidentes del trimestre (5 eventos), porque el dato fuente manda sobre la intuición y el comité debe calificar con el registro a la vista",
+   "Mantener la P=3 propuesta porque la intuición del dueño del riesgo prevalece sobre los registros",
+   "Calificar P=5 siempre que alguien objete, para ser conservadores en toda la matriz",
+   "Eliminar la fila del switch porque generar debates en comité encarece la calificación"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio del análisis es dato contra ancla: con 5 incidentes trimestrales, el ancla de probabilidad superior se activa y la objeción procede, porque la calificación reproducible exige citar el registro en la celda. La intuición del dueño sin dato rompe la trazabilidad; el conservadurismo automático (P=5 siempre) destruye la discriminación de la matriz; y eliminar filas polémicas deja los riesgos críticos fuera del sistema. Trade-off: calificar con registro demora la sesión, pero es la diferencia entre una matriz auditable y una matriz de opiniones."
+ },
+ {
+  "objectiveId": "obj-m2l2-16",
+  "question": "El directorio de una fintech revisa el documento de apetito de riesgo que le presenta la segunda línea. Según la exigencia de la Resolución SBS N° 383-2015, ¿qué contenido mínimo debe tener ese documento para ser aprobado y revisado anualmente?",
+  "options": [
+   "Límites medibles por categoría con umbrales de alerta y evidencia de revisión anual documentada, porque el apetito es un instrumento de gobierno, no una declaración",
+   "Una frase estratégica sobre la aversión al riesgo firmada por el CEO, sin cifras",
+   "El detalle de todas las transacciones del último mes como anexo del apetito",
+   "Una copia del apetito de la competencia del sector, adaptada cambiando el logo"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio reglamentario es que el apetito debe ser aprobado por el directorio y revisado al menos una vez al año, y para que esa revisión sea real el documento necesita límites medibles con umbrales, porque un apetito sin cifras no puede incumplirse ni revisarse. La frase sin cifras es indecidible; el anexo transaccional es un tablero, no un apetito; y copiar el apetito ajeno rompe la proporcionalidad al tamaño y complejidad propios. Trade-off: aprobar límites medibles obliga a gestionar los incumplimientos, que es exactamente lo que el directorio debe gobernar."
+ },
+ {
+  "objectiveId": "obj-m2l2-17",
+  "question": "Una fintech de billeteras va a montar su primer set de KRIs para fraude externo en pagos QR y debe decidir la familia de indicadores. Supón que la meta del área es detectar el deterioro antes de que cruce el límite del apetito. ¿Qué familia resulta más apropiada según la práctica de las tres capas?",
+  "options": [
+   "Tres KRIs encadenados: intentos bloqueados por 10.000 transacciones (prevención), tiempo medio de detección en minutos (detección) y porcentaje de reclamos resueltos en menos de 72 horas (respuesta)",
+   "Un único KRI de número de capacitaciones dictadas, porque la capacitación previene el fraude",
+   "Tres KRIs de satisfacción de clientes medida por encuesta trimestral",
+   "Ningún KRI hasta que ocurra el primer incidente severo, para calibrar con datos propios"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es que cada capa del riesgo de fraude (prevención, detección, respuesta) necesita su propio indicador encadenado al límite del apetito, porque un deterioro puede empezar en cualquiera de las tres y el KRI decorativo no lo ve. Las capacitaciones miden actividad, no riesgo; la satisfacción es un indicador de experiencia, no de fraude; y esperar el incidente severo convierte el primer dato en el primer siniestro. Trade-off: tres KRIs con umbrales exigen telemetría y dueños por capa, pero es lo único que da alerta temprana real."
+ },
+ {
+  "objectiveId": "obj-m2l2-18",
+  "question": "El comité debe juzgar si aprueba un apetito propuesto por la segunda línea. La propuesta: 6 límites con umbrales de alerta, pero dos de ellos sin fuente de datos implementada (se promete telemetría «a futuro»). Con el criterio de coherencia con la estrategia y la operación real, ¿qué decisión resulta más apropiada?",
+  "options": [
+   "Aprobar solo los 4 límites con fuente de datos vigente y dejar los otros 2 como propuesta condicionada a la telemetría, porque un límite sin datos no es gobernable ni incumplible de forma verificable",
+   "Aprobar los 6 límites tal cual, porque prometer la telemetría a futuro equivale a tenerla",
+   "Rechazar la propuesta completa y no tener apetito hasta que toda la telemetría exista",
+   "Aprobar los 6 límites y calibrar los incumplimientos con estimaciones manuales de cierre mensual"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de coherencia es operativo: un límite solo gobierna si su fuente de datos existe, porque el incumplimiento debe medirse, no suponerse; aprobar 4 vigentes y condicionar 2 es la decisión honesta con la estrategia y el tamaño actual. Aprobar 6 con promesas crea apetito de papel; rechazar todo deja al directorio sin instrumento; y las estimaciones manuales de cierre no detectan el incumplimiento cuando aún se puede actuar. Trade-off: el apetito por etapas es menos ambicioso, pero cada límite aprobado es realmente exigible desde el día uno."
+ },
+ {
+  "objectiveId": "obj-m2l3-19",
+  "question": "El analista de una fintech supervisada enumera ante el directorio los datos que la SBS exige en los reportes periódicos. Según el régimen de supervisión, ¿qué conjunto de datos debe incluir el reporte de riesgos?",
+  "options": [
+   "Estado del inventario, eventos del período con pérdida por categoría, KRIs con tendencia, brechas con antigüedad y evidencia de la revisión del apetito",
+   "Solo el estado financiero auditado del ejercicio anterior",
+   "Las publicaciones de marketing del trimestre y el número de descargas de la app",
+   "Un resumen narrativo sin cifras para facilitar la lectura del regulador"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es el contenido mínimo del reporte de riesgos bajo supervisión: inventario, eventos por categoría con pérdida, KRIs con tendencia, brechas y evidencia de revisión del apetito, porque cada bloque sustenta una decisión regulatoria distinta (intensidad de supervisión, requerimientos). El estado financiero es otro reporte; el marketing es irrelevante al riesgo; y la narrativa sin cifras no permite verificar nada. Trade-off: el reporte estructurado exige mantener el registro al día, pero es la interfaz pública del sistema completo."
+ },
+ {
+  "objectiveId": "obj-m2l3-20",
+  "question": "El comité analiza por qué el KRI «intentos de fraude por 10.000 transacciones» muestra 1.6 (verde, meta 2.0) y sin embargo el área de operaciones pide presupuesto urgente. Al examinar la serie de 3 meses, la tendencia es +18% mensual. ¿Qué lectura del tablero resulta más apropiada?",
+  "options": [
+   "La tendencia importa tanto como el valor: un KRI en 80% del límite con tendencia creciente del 18% mensual amerita acción anticipada, porque llegará al umbral de alerta en semanas",
+   "El KRI está en verde y no corresponde gastar hasta que cruce la meta de 2.0",
+   "La tendencia debe ignorarse porque los KRIs se leen por punto, no por serie",
+   "Hay que subir la meta a 3.0 para que el KRI vuelva a holgura y el tablero quede en orden"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de análisis del tablero es doble (valor y tendencia): 1.6 contra meta 2.0 parece holgura, pero la pendiente +18% mensual proyecta el cruce de la alerta (1.4 ya está encima: 1.6 supera la alerta) y del límite en pocas semanas, porque la alerta temprana es la función del KRI. Esperar el verde-rojo pierde la ventana de acción; leer por punto ignora la inercia; y subir la meta es maquillar el tablero en lugar de gestionar el riesgo. Trade-off: actuar con el KRI en verde exige defender la decisión ante el directorio con la tendencia, que es exactamente el análisis que la SBS recomienda mensualmente."
+ },
+ {
+  "objectiveId": "obj-m2l3-21",
+  "question": "La segunda línea propone tres diseños de tablero mensual de KRIs para la alta dirección. Diseño A: 60 métricas sin jerarquía con todos los datos disponibles. Diseño B: 10 KRIs con semáforo, tendencia de 3 meses y decisiones requeridas. Diseño C: 10 KRIs con semáforo sin tendencia ni decisiones. Con los criterios de que el tablero debe permitir decidir en una sesión y anticipar el deterioro, ¿qué diseño resulta más apropiado y por qué?",
+  "options": [
+   "El diseño B, porque 10 KRIs con semáforo y tendencia permiten decidir en una sesión y la tendencia anticipa el deterioro antes del incumplimiento",
+   "El diseño A, porque 60 métricas garantizan que nada quede fuera del radar directivo",
+   "El diseño C, porque el semáforo basta y la tendencia ocupa espacio sin añadir decisiones",
+   "Cualquiera de los tres, porque el tablero es cosmético y lo que cuenta es el reporte anual"
+  ],
+  "correctIndex": 0,
+  "explanation": "Los criterios explícitos son decisión en sesión y anticipación: el diseño B satisface ambos porque limita el tablero a lo gobernable (10 KRIs) y añade la serie de 3 meses que convierte un verde en una alerta temprana, y el bloque de decisiones requeridas cierra el ciclo directivo. El diseño A falla la decisión (nada resalta entre 60 métricas); el diseño C falla la anticipación (sin tendencia no hay alerta temprana); y el tablero cosmético abdica la función mensual que la SBS recomienda. Trade-off admitido: el diseño A es más completo en datos y aun así resulta peor para decidir, que es el criterio que manda en este escenario. (Evaluación limitada de un objetivo CREATE: se juzga entre alternativas de diseño ya construidas, no se construye una nueva.)"
+ },
+ {
+  "objectiveId": "obj-m2l4-22",
+  "question": "Una fintech tiene dos brechas: la brecha A en un evento P=4, I=3, con 120 días de antigüedad y control degradado; la brecha B en un evento P=2, I=4, con 20 días y control operativo. Supón que debes priorizar con el índice compuesto (exposición × antigüedad × degradación). ¿Qué ordenamiento resulta más apropiado?",
+  "options": [
+   "La brecha A primero, porque su índice (4×3×2.0×2.0=48) supera al de la B (2×4×1.0×1.0=8) al sumar antigüedad y degradación, señal de riesgo ya materializándose",
+   "La brecha B primero, porque su impacto 5 es mayor y el impacto es lo único que importa",
+   "Ambas por igual, porque dividir el presupuesto a la mitad es siempre lo más justo",
+   "Ninguna, porque el índice es opcional y las brechas se cierran cuando haya tiempo"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio del índice compuesto es que la prioridad la marca el riesgo que ya se materializa: la antigüedad y la degradación del control escalan la exposición de A por encima de B, porque una brecha crítica vieja con control degradado está generando eventos mientras B apenas se detectó. El impacto único ignora la probabilidad y la dinámica; el reparto equitativo no es un criterio de riesgo; y postergar sin índice convierte la cola en eterna. Trade-off: B tiene mayor severidad potencial y aun así espera, porque el criterio compuesto pondera la materialización presente sobre la severidad futura."
+ },
+ {
+  "objectiveId": "obj-m2l4-23",
+  "question": "El oficial de riesgos describe a la alta dirección qué aporta cada enfoque de medición. Sobre los escenarios de pérdida, ¿qué descripción resulta correcta según la práctica de supervisión?",
+  "options": [
+   "Los escenarios de pérdida documentan evento desencadenante, severidad en percentil 95, frecuencia anual y exposición agregada, porque fuerzan a explicitar supuestos numéricos comparables contra el capital y el apetito",
+   "Los escenarios son narrativas cualitativas sin números para no comprometer a la entidad",
+   "Los escenarios reemplazan la matriz de calor y hacen innecesaria la calificación P×I",
+   "Los escenarios solo se construyen cuando la SBS los pide expresamente en una inspección"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es qué añade el enfoque cuantitativo: los escenarios de pérdida fuerzan supuestos explícitos (severidad P95, frecuencia, exposición), porque permiten comparar la exposición contra el apetito y el capital, algo que la matriz cualitativa no puede. La narrativa sin números no cuantifica; el reemplazo de la matriz es falso porque ambos enfoques son complementarios; y construirlos solo ante inspección los vuelve reactivos e incalibrados. Trade-off: los escenarios exigen más análisis que la matriz, pero son la única base del límite cuantitativo del apetito."
+ },
+ {
+  "objectiveId": "obj-m2l4-24",
+  "question": "El comité debe juzgar la suficiencia de la medición de una fintech: cobertura completa por categoría, escenarios recalibrados, pero la cadena se rompe porque la matriz aún se califica sin anclas (juicio libre). Con el criterio de cadena y eslabón más débil, ¿qué valoración resulta más apropiada?",
+  "options": [
+   "La medición global no puede declararse alta, porque KRIs y escenarios sobre una matriz sin anclas miden ruido con precisión: el eslabón débil define la cadena",
+   "La medición es alta, porque tener 2 de 3 componentes sofisticados promedia bien",
+   "La medición es alta si el dashboard es visualmente convincente para el directorio",
+   "La valoración depende del presupuesto invertido en herramientas de visualización"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de la cadena es conjuntivo: eventos → matriz con anclas → KRIs → escenarios → apetito se rompe por su eslabón más débil, y una matriz sin anclas hace irreproducible la base de toda la cadena, porque la calificación libre contamina lo que cae encima. El promedio de componentes ignora la conjunción; el dashboard convence pero no mide; y el presupuesto en herramientas no sustituye la calidad del dato. Trade-off: declarar «media» por un eslabón impopular incomoda, pero dirige la inversión a donde la cadena realmente se rompe."
+ },
+ {
+  "objectiveId": "obj-m3l1-25",
+  "question": "La segunda línea de una fintech documenta el flujo del apetito de riesgo para el manual de gobierno. Según la práctica de gobierno corporativo exigida, ¿qué descripción del flujo resulta correcta?",
+  "options": [
+   "Cinco estaciones con artefacto verificable: propuesta con análisis, revisión de alta dirección, sesión de directorio con acta, difusión con traducción operativa y archivo en el expediente",
+   "El apetito lo redacta el CEO, lo firma y se guarda en su computadora personal",
+   "El apetito se aprueba en asamblea de todos los colaboradores por voto directo",
+   "El apetito no se documenta: se transmite oralmente en la inducción del personal"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de gobierno es la verificabilidad de cada estación: propuesta, revisión, acta de directorio, difusión y archivo, porque el directorio aprueba y revisa anualmente, y cada estación debe dejar evidencia auditable para la SBS. La redacción unipersonal sin acta elimina la aprobación del directorio; la asamblea universal no es órgano de gobierno de riesgo; y la transmisión oral no es trazable ni revisable. Trade-off: documentar cinco estaciones toma semanas, pero sin acta y difusión el apetito no existe para el regulador."
+ },
+ {
+  "objectiveId": "obj-m3l1-26",
+  "question": "Una fintech aprobó su apetito en febrero y debe preparar la revisión anual. El equipo propone renovar el mismo PDF con la fecha actualizada, pero el registro muestra 2 incumplimientos del límite de fraude y una recalibración pendiente del escenario tecnológico. Al aplicar el procedimiento de revisión con delta, ¿qué acción resulta más apropiada?",
+  "options": [
+   "Documentar el delta (2 incumplimientos, recalibración del escenario de 0.5 a 2 eventos/año) y someter a decisión del directorio los ajustes específicos por límite",
+   "Renovar el mismo PDF con fecha nueva, porque el apetito aprobado sigue vigente en su letra",
+   "Aprobar un apetito nuevo sin mirar el histórico, para empezar de cero cada año",
+   "Suspender la revisión hasta que los incumplimientos se investiguen por auditoría"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de la revisión anual es el delta documentado: los incumplimientos y la recalibración son el contenido obligatorio de la sesión, porque renovar sin discutirlos es la «revisión de goma» que la SBS detecta comparando versiones. El PDF idéntico no resiste la comparación; empezar de cero pierde la serie histórica de decisiones; y suspender la revisión deja el sistema sin gobierno durante la investigación. Trade-off: presentar el delta incomoda al directorio con los incumplimientos, que es precisamente su función de gobierno."
+ },
+ {
+  "objectiveId": "obj-m3l1-27",
+  "question": "Tras un incidente de fraude interno, el comité analiza dónde falló el sistema. Los hechos: el control de acceso estuvo degradado 45 días sin que nadie lo alertara, el SOC detectó la anomalía en minutos y el reporte del evento fue inmediato. Al analizar la atribución por líneas de defensa, ¿qué conclusión resulta más apropiada?",
+  "options": [
+   "El eslabón fallido es la alerta de degradación del control (monitoreo de la eficacia), y la remediación debe apuntar a automatizar esa alerta, no a sancionar al equipo que reportó",
+   "El responsable es el empleado que cometió el fraude y el análisis termina con su despido",
+   "Falló todo el modelo de tres líneas y debe reemplazarse por control externo permanente",
+   "No hubo falla porque el SOC detectó la anomalía y el reporte fue inmediato"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de atribución es el eslabón, no la persona: la degradación del control durante 45 días sin alerta es la falla de monitoreo de eficacia, porque la detección y el reporte funcionaron; la remediación correcta automatiza la alerta de degradación. Cerrar el caso con el despido deja el eslabón roto; reemplazar el modelo entero por control externo destruye la independencia de las líneas; y negar la falla porque el final fue bueno ignora los 45 días de exposición. Trade-off: la remediación técnica cuesta más que un culpable, pero castigar el reporte garantiza el subreporte del próximo incidente."
+ },
+ {
+  "objectiveId": "obj-m3l2-28",
+  "question": "El nuevo integrante del equipo de continuidad enumera los componentes del PCN exigido. Según el marco de la SBS que exige probar el plan al menos una vez al año, ¿qué conjunto de componentes resulta correcto?",
+  "options": [
+   "Análisis de impacto al negocio (BIA) por servicio, estrategias de recuperación con RTO/RPO, roles y escalamiento, procedimientos de comunicación y plan de retorno a la normalidad",
+   "Solo el listado de teléfonos del equipo técnico y el correo del proveedor de nube",
+   "Una copia de la arquitectura de la plataforma sin dependencias ni objetivos de recuperación",
+   "Un documento de intenciones sin métricas, porque el plan se improvisa cuando ocurre el incidente"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es el contenido mínimo del PCN bajo el marco que exige prueba anual: BIA por servicio con dependencias, estrategias RTO/RPO, roles, comunicaciones y retorno, porque cada componente responde una pregunta operativa distinta durante la interrupción. Los teléfonos sin estrategias no recuperan servicios; la arquitectura sin objetivos de recuperación no prioriza; y el documento de intenciones sin métricas no puede probarse en un ejercicio. Trade-off: un PCN por servicio exige mantener dependencias al día, pero es lo único ejecutable bajo presión."
+ },
+ {
+  "objectiveId": "obj-m3l2-29",
+  "question": "Una fintech ejecuta su ejercicio anual de simulación con el escenario «caída del proveedor de SMS OTP». Resultados: failover manual al secundario en 11 minutos, RPO cero, pero la aprobación manual del failover consumió 6 de esos minutos. Al aplicar el procedimiento post-ejercicio, ¿qué acción resulta más apropiada?",
+  "options": [
+   "Documentar las métricas medidas (RTO efectivo 11 min, RPO 0), la lección identificada y un plan de mejora con hito (failover automático con fecha), actualizando el PCN",
+   "Archivar los resultados como exitosos porque 11 minutos cumplen el RTO declarado de 15",
+   "Repetir el ejercicio al día siguiente con el mismo escenario hasta obtener 5 minutos",
+   "Declarar el ejercicio nulo porque el failover requirió intervención humana"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio del procedimiento post-ejercicio es métricas + lecciones + plan con hito: medir RTO/RPO efectivos, identificar que la aprobación manual consume 6 minutos y comprometer el failover automático con fecha, porque el ejercicio sin plan de mejora es gasto. Archivar por cumplimiento pierde la lección principal; repetir sin cambiar nada mide lo mismo; y anular el ejercicio por intervención humana confunde el diseño del escenario con su resultado. Trade-off: el failover automático introduce su propio riesgo (activación indebida) que el plan de mejora debe cubrir con salvaguardas."
+ },
+ {
+  "objectiveId": "obj-m3l2-30",
+  "question": "La gerencia de plataforma propone tres estrategias de recuperación para el servicio de transferencias (indisponibilidad de 4 horas cuesta PEN 220.000). Estrategia 1: activo-activo, RTO≈0, costo anual PEN 380.000. Estrategia 2: réplica caliente, RTO 15-60 min, costo anual PEN 95.000. Estrategia 3: frío con restauración nocturna, RTO 24-72h, costo anual PEN 12.000. Con los criterios de costo anual contra exposición y proporcionalidad al servicio crítico, ¿qué estrategia resulta más apropiada y por qué?",
+  "options": [
+   "La estrategia 2, porque su costo anual (PEN 95.000) es menor que la exposición del escenario (PEN 220.000) y su RTO de hasta 60 minutos protege el servicio crítico dentro del objetivo declarado",
+   "La estrategia 1, porque RTO cero elimina cualquier exposición sin importar el costo",
+   "La estrategia 3, porque es la más barata y el presupuesto manda sobre todo",
+   "Ninguna: contratar un seguro y no invertir en recuperación, transfiriendo el riesgo"
+  ],
+  "correctIndex": 0,
+  "explanation": "Los criterios explícitos son costo contra exposición y proporcionalidad: la estrategia 2 cuesta anualmente menos de la mitad de la exposición de un solo incidente de 4 horas y su RTO máximo de 60 minutos cabe en el objetivo del servicio de transferencias, porque la decisión de recuperación se justifica con esa comparación. La estrategia 1 falla el criterio de costo (380.000 anuales contra 220.000 de exposición: paga más que el siniestro cada año); la estrategia 3 falla la proporcionalidad (24-72h para un servicio crítico de 2h de RTO); y el seguro solo cubre el dinero, no la continuidad del servicio ni la sanción regulatoria. Trade-off admitido: la estrategia 1 es técnicamente superior en disponibilidad y aun así resulta inadecuada bajo los criterios de costo del escenario. (Evaluación limitada de un objetivo CREATE: se juzga entre estrategias ya construidas.)"
+ },
+ {
+  "objectiveId": "obj-m3l3-31",
+  "question": "El equipo de cumplimiento describe el contenido del reporte periódico que presentará a la SBS. Según el régimen de supervisión, ¿qué descripción del contenido resulta correcta?",
+  "options": [
+   "Eventos del período con pérdida por categoría, KRIs con tendencia, brechas con antigüedad y evidencia de la revisión del apetito, con versión, responsable y hash de integridad",
+   "Un extracto de las redes sociales de la fintech con las publicaciones del trimestre",
+   "La lista de empleados con sus sueldos para demostrar solvencia del equipo",
+   "Un archivo en blanco cuando no hubo incidentes, porque no hay nada que reportar"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio es el contenido mínimo del reporte periódico bajo supervisión: eventos por categoría con pérdida, KRIs con tendencia, brechas con antigüedad y evidencia de revisión del apetito, con versión, responsable y hash porque el reporte es la interfaz pública del sistema y debe ser trazable. Las redes sociales, las nóminas y el archivo en blanco no responden a ninguna obligación de riesgos, y el período sin incidentes se reporta con ceros explícitos, no con silencio. Trade-off: el reporte con hash exige automatizar la generación, que es justamente lo que hace sostenible la trazabilidad."
+ },
+ {
+  "objectiveId": "obj-m3l3-32",
+  "question": "El comité examina las estadísticas de supervisión del sistema financiero peruano: el riesgo tecnológico es la categoría con mayor crecimiento de incidentes; phishing y compromiso de credenciales dominan el volumen; ransomware y compromiso de proveedores dominan la severidad. Al analizar qué controles priorizar, ¿qué lectura resulta más apropiada?",
+  "options": [
+   "Separar los eventos atómicos: los controles de identidad (MFA, monitoreo de sesiones) atacan el volumen (phishing), mientras la segmentación y las copias inmutables atacan la severidad (ransomware)",
+   "Comprar un único producto de ciberseguridad integral que cubra todo con una sola solución",
+   "Priorizar solo el phishing porque es lo que más se ve, ignorando la cola severa",
+   "No invertir hasta que la fintech sufra su primer ransomware, para calibrar la inversión"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio del análisis estadístico es que volumen y severidad se controlan distinto: el patrón del sector muestra phishing masivo de baja severidad y ransomware escaso pero severo, porque mezclarlos en una sola fila de ciberriesgo hace imposible elegir controles. El producto único es marketing, no análisis; priorizar solo lo visible deja la cola catastrófica desprotegida; y esperar el primer siniestro convierte la calibración en el peor momento posible. Trade-off: segmentar exige mantener cuatro filas de matriz en vez de una, pero cada fila con sus controles es lo que hace la remediación dirigible."
+ },
+ {
+  "objectiveId": "obj-m3l3-33",
+  "question": "El directorio debe juzgar la preparación para inspección de dos fintechs con expedientes distintos. Fintech A: carpetas por año, responde solicitudes documentales en 9 días. Fintech B: carpetas por obligación con norma, artefacto, evidencia y dueño, responde en 36 horas. Con el criterio de expediente navegable y tiempo de respuesta, ¿qué valoración resulta más apropiada?",
+  "options": [
+   "La fintech B está mejor preparada, porque el expediente por obligación replica la lógica del inspector (entra por la norma y encuentra la evidencia) y su respuesta en 36 horas está dentro de la meta de 48",
+   "La fintech A está mejor preparada porque las carpetas por año ordenan más archivos en total",
+   "Ambas son equivalentes porque los dos tienen expedientes completos si se busca lo suficiente",
+   "La preparación no se puede valorar y solo se sabe cuando llega la inspección real"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio del expediente navegable es el tiempo de respuesta por solicitud: la organización por obligación replica la lógica de la inspección (norma → artefacto → evidencia → dueño), porque el inspector no pregunta por años sino por obligaciones; y 36 horas está dentro de la meta verificable de 48. El volumen de archivos no es navegabilidad; la equivalencia teórica ignora que el tiempo medido es la métrica; y esperar la inspección real para descubrir el desorden es el anti-patrón del expediente-proyecto. Trade-off: reorganizar por obligación cuesta semanas una vez, pero cada solicitud futura se responde en horas."
+ },
+ {
+  "objectiveId": "obj-m3l4-34",
+  "question": "Una fintech compila su expediente de cumplimiento para la inspección. El equipo discute dos enfoques: expediente-proyecto armado en las dos semanas previas a la visita, o expediente vivo con carpetas por obligación actualizadas al usar y revisión trimestral automatizada de completitud. Al compilar con el criterio de auditabilidad (completo, trazable, versionado), ¿qué enfoque resulta más apropiado?",
+  "options": [
+   "El expediente vivo por obligación, porque está completo, trazable y versionado al momento de cualquier solicitud, y la revisión trimestral detecta la carpeta desactualizada antes que el inspector",
+   "El expediente-proyecto, porque la concentración de esfuerzo en dos semanas garantiza frescura total",
+   "Ambos enfoques son equivalentes porque terminan conteniendo los mismos documentos",
+   "Ninguno: entregar los documentos sueltos por correo conforme los pida el inspector"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de auditabilidad es triple (completo, trazable, versionado) y temporal (al momento de usar): el expediente vivo cumple los tres en todo momento y su revisión automatizada detecta huecos antes que el regulador, porque el expediente-proyecto caduca al día siguiente de armarse y su trazabilidad es reconstructiva. La frescura de dos semanas es una foto vieja; la equivalencia de contenido ignora el orden y la versión; y los documentos sueltos por correo replican el expediente-cajón en formato digital. Trade-off: el expediente vivo exige disciplina continua, que es justamente lo que la revisión trimestral automatiza."
+ },
+ {
+  "objectiveId": "obj-m3l4-35",
+  "question": "El comité valora la preparación global de una fintech: expediente 36 de 38 obligaciones completas, gobierno alto (apetito con delta y actas), medición media (escenarios en recalibración), PCN probado con RTO 11 min y respuesta documental en 36 horas. Con el criterio de las cinco dimensiones con puertas bloqueantes y reservas explícitas, ¿qué valoración resulta más apropiada?",
+  "options": [
+   "Preparación alta con reservas documentadas (2 obligaciones con plan) y medición en mejora, porque las puertas (expediente y gobierno) pasan y las reservas se declaran explícitamente",
+   "Preparación alta sin reservas, porque 36 de 38 es un buen promedio y las reservas debilitan la imagen",
+   "Preparación baja, porque cualquier dimensión no-alta bloquea la valoración entera",
+   "Preparación media, promediando las cinco dimensiones sin puertas ni reservas"
+  ],
+  "correctIndex": 0,
+  "explanation": "El criterio de valoración es puertas bloqueantes más reservas explícitas: expediente y gobierno son puertas y ambas pasan (36/38 con plan en las 2 restantes), la medición media se declara con su plan de mejora, porque la SBS valora la autoevaluación veraz y sanciona la inflada. La valoración sin reservas declara completo lo que tiene huecos documentados; la valoración baja aplica un bloqueo que las reglas no contemplan (la puerta la pasa el plan); y el promedio plano sin puertas esconde precisamente lo que la inspección encuentra primero. Trade-off: declarar reservas reconoce imperfecciones ante el regulador, que es el costo de la credibilidad que protege cuando la inspección llega."
+ },
+ {
+  "objectiveId": "obj-m3l4-36",
+  "question": "El oficial de riesgos presentará el informe de cierre anual al directorio y evalúa tres formatos. Formato 1: 20 páginas con todo el tablero repetido. Formato 2: una página con semáforo de los 6 límites con tendencia, 3 riesgos principales con plan, estado del PCN con RTO efectivo y 3 decisiones concretas pedidas. Formato 3: una página con los semáforos únicamente. Con los criterios de que el directorio debe poder decidir en sesión y que el informe interpreta y pide (no repite el tablero), ¿qué formato resulta más apropiado y por qué?",
+  "options": [
+   "El formato 2, porque condensa el estado (semáforo con tendencia), prioriza (3 riesgos con plan) y cierra con 2-3 decisiones pedidas con plazo, que es la función ejecutiva del informe",
+   "El formato 1, porque 20 páginas demuestran el trabajo realizado durante el año",
+   "El formato 3, porque el semáforo basta y las decisiones se toman fuera de sesión de todos modos",
+   "Ningún formato: el directorio recibe el tablero operativo completo y lo interpreta por su cuenta"
+  ],
+  "correctIndex": 0,
+  "explanation": "Los criterios explícitos son decisión en sesión y función de interpretar-pedir: el formato 2 satisface ambos con la estructura estado-causa-acción por límite y el bloque final de decisiones con plazo, porque el informe ejecutivo prioriza en lugar de repetir el tablero. El formato 1 falla la decisión (20 páginas no se leen en sesión); el formato 3 falla la petición (semáforos sin decisiones); y entregar el tablero crudo abdica la interpretación que el directorio espera del oficial de riesgos. Trade-off admitido: el formato 1 contiene más información y aun así decide menos, que es el criterio que manda aquí. (Evaluación limitada de un objetivo CREATE: se juzga entre formatos ya construidos, no se redacta uno nuevo.)"
+ }
+]

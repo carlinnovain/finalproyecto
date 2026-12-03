@@ -1,0 +1,30 @@
+{
+ "https://www.sbs.gob.pe/normativas/resolucion-sbs-383-2015": [
+  "La Resolución SBS N° 383-2015 aprueba el Reglamento de Gestión de Riesgos.",
+  "Exige un sistema integral de gestión de riesgos acorde al tamaño y complejidad.",
+  "El reglamento requiere identificar, medir, monitorear, controlar y reportar los riesgos.",
+  "La matriz de riesgos debe documentar la probabilidad e impacto de cada evento.",
+  "El apetito de riesgo debe ser aprobado por el directorio cada año."
+ ],
+ "https://www.sbs.gob.pe/normativas/ley-31143": [
+  "La Ley N° 31143 regula los servicios financieros digitales.",
+  "Las empresas que presten servicios financieros no regulados deben solicitar autorización de funcionamiento ante la SBS.",
+  "El registro ante la SBS es obligatorio para operar.",
+  "La ley fomenta la innovación financiera con sandbox regulatorio.",
+  "Las sanciones por incumplimiento incluyen multas e incluso la cancelación de la autorización."
+ ],
+ "https://www.gob.pe/institucion/sbs/informes-publicaciones": [
+  "Los reportes de la SBS consolidan indicadores de riesgo operacional del sistema financiero.",
+  "El riesgo tecnológico lidera el crecimiento de incidentes.",
+  "Las entidades reportan eventos de pérdida operacional con taxonomías estándar.",
+  "La medición admite matrices de calor y escenarios de pérdida.",
+  "La alta dirección revisa los KRIs cada mes.",
+  "La cultura de riesgo es factor crítico del sistema de gestión."
+ ],
+ "https://www.sbs.gob.pe/documentos/guia-sistema-gestion-riesgos": [
+  "La guía de la SBS detalla las tres líneas de defensa: la primera controla el riesgo operativo, la segunda diseña la política y mide, la tercera asegura independientemente.",
+  "Cada proceso exige artefactos auditables: inventario, matriz, KRIs, planes y reportes.",
+  "La granularidad recomendada son 30 a 60 eventos por categoría SBS.",
+  "El plan de continuidad debe probarse una vez al año."
+ ]
+}

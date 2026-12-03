@@ -1,0 +1,719 @@
+{
+ "rules": [
+  {
+   "marker": "You are a curriculum architect",
+   "response": {
+    "courseId": "course-e2e-fintech-riesgos",
+    "title": "Gestión de Riesgos y Cumplimiento Normativo para Fintechs Peruanas",
+    "courseGoal": "Implementar un programa de gestión de riesgos operativos que cumpla la Resolución SBS N° 383-2015 para una fintech peruana en régimen de supervisión, incluyendo la matriz de riesgos, el apetito aprobado por el directorio y el plan de continuidad del negocio.",
+    "audience": "profesionales de cumplimiento y gestión de riesgos en fintechs peruanas",
+    "prerequisites": [],
+    "domain": "Gestión de Riesgos y Cumplimiento Normativo para Fintechs Peruanas",
+    "modules": [
+     {
+      "moduleId": "module-1",
+      "title": "Módulo 1: Marco Normativo y Arquitectura del Sistema de Gestión de Riesgos",
+      "goal": "Al terminar este módulo el estudiante puede interpretar el marco regulatorio peruano (Resolución SBS N° 383-2015 y Ley N° 31143) y estructurar las tres líneas de defensa, lo que antes no podía: leer el reglamento y traducirlo a obligaciones concretas de su fintech.",
+      "prerequisiteModuleIds": [],
+      "lessons": [
+       {
+        "lessonId": "lesson-m1-1",
+        "moduleId": "module-1",
+        "title": "Lección 1: Fundamentos del riesgo — Marco Normativo",
+        "goal": "El estudiante logrará los tres objetivos de la lección 1 del módulo 1, avanzando en: Al terminar este módulo el estudiante puede interpretar el marco regulatorio peruano (Resolución SBS N° 383-2015 y Ley N° 31143) y estructurar las tres líneas de defensa, lo que an",
+        "objectives": [
+         {
+          "objectiveId": "obj-m1l1-01",
+          "statement": "Enumerar las obligaciones clave que la Resolución SBS N° 383-2015 impone al sistema de gestión de riesgos de una empresa del sistema financiero.",
+          "cognitiveOperation": "RECALL",
+          "bloomLevel": "REMEMBER",
+          "bloomJustification": "Exige recall porque el estudiante debe identificar de memoria las obligaciones del reglamento aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "factual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "identificar de memoria las obligaciones del reglamento"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m1l1-02",
+          "statement": "Explicar cómo la Ley N° 31143 delimita la autorización de funcionamiento y las obligaciones de una fintech ante la SBS.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe describir con sus palabras el alcance de la Ley Fintec aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "describir con sus palabras el alcance de la Ley Fintec"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l1-01"
+          ]
+         },
+         {
+          "objectiveId": "obj-m1l1-03",
+          "statement": "Distinguir las tres líneas de defensa y sus responsabilidades en el gobierno del riesgo de una fintech supervisada.",
+          "cognitiveOperation": "DIFFERENTIATE",
+          "bloomLevel": "ANALYZE",
+          "bloomJustification": "Exige differentiate porque el estudiante debe clasificar responsabilidades entre directorio, gestión de riesgo y auditoría aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "clasificar responsabilidades entre directorio, gestión de riesgo y auditoría"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l1-02"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m1-2",
+        "moduleId": "module-1",
+        "title": "Lección 2: Aplicación práctica del riesgo — Marco Normativo",
+        "goal": "El estudiante logrará los tres objetivos de la lección 2 del módulo 1, avanzando en: Al terminar este módulo el estudiante puede interpretar el marco regulatorio peruano (Resolución SBS N° 383-2015 y Ley N° 31143) y estructurar las tres líneas de defensa, lo que an",
+        "objectives": [
+         {
+          "objectiveId": "obj-m1l2-04",
+          "statement": "Describir los cinco procesos del sistema de gestión de riesgos: identificar, medir, monitorear, controlar y reportar.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe exponer el ciclo completo del sistema de gestión aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "exponer el ciclo completo del sistema de gestión"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m1l2-05",
+          "statement": "Aplicar la definición de riesgo operacional de la SBS a un caso de fraude externo en una billetera digital.",
+          "cognitiveOperation": "IMPLEMENT",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige implement porque el estudiante debe transferir la definición normativa a un caso real aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "transferir la definición normativa a un caso real"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l2-04"
+          ]
+         },
+         {
+          "objectiveId": "obj-m1l2-06",
+          "statement": "Justificar por qué el riesgo tecnológico es la categoría con mayor crecimiento de incidentes según los reportes de supervisión de la SBS.",
+          "cognitiveOperation": "JUSTIFY",
+          "bloomLevel": "EVALUATE",
+          "bloomJustification": "Exige justify porque el estudiante debe argumentar con evidencia del reporte anual aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "argumentar con evidencia del reporte anual"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l2-05"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m1-3",
+        "moduleId": "module-1",
+        "title": "Lección 3: Análisis y medición del riesgo — Marco Normativo",
+        "goal": "El estudiante logrará los tres objetivos de la lección 3 del módulo 1, avanzando en: Al terminar este módulo el estudiante puede interpretar el marco regulatorio peruano (Resolución SBS N° 383-2015 y Ley N° 31143) y estructurar las tres líneas de defensa, lo que an",
+        "objectives": [
+         {
+          "objectiveId": "obj-m1l3-07",
+          "statement": "Reconocer las categorías de riesgo operacional de la taxonomía SBS: fraude interno, fraude externo, riesgo legal y riesgo tecnológico.",
+          "cognitiveOperation": "RECALL",
+          "bloomLevel": "REMEMBER",
+          "bloomJustification": "Exige recall porque el estudiante debe identificar las categorías de la taxonomía aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "factual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "identificar las categorías de la taxonomía"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m1l3-08",
+          "statement": "Interpretar el alcance del sandbox regulatorio y su relación con la innovación financiera promovida por la Ley N° 31143.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe interpretar el papel del sandbox en el cumplimiento aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "interpretar el papel del sandbox en el cumplimiento"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l3-07"
+          ]
+         },
+         {
+          "objectiveId": "obj-m1l3-09",
+          "statement": "Comparar los enfoques cualitativos (matrices de calor) y cuantitativos (escenarios de pérdida) para medir el riesgo operacional.",
+          "cognitiveOperation": "COMPARE",
+          "bloomLevel": "ANALYZE",
+          "bloomJustification": "Exige compare porque el estudiante debe contrastar ventajas y límites de ambos enfoques aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "contrastar ventajas y límites de ambos enfoques"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l3-08"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m1-4",
+        "moduleId": "module-1",
+        "title": "Lección 4: Evaluación integradora del riesgo — Marco Normativo",
+        "goal": "El estudiante logrará los tres objetivos de la lección 4 del módulo 1, avanzando en: Al terminar este módulo el estudiante puede interpretar el marco regulatorio peruano (Resolución SBS N° 383-2015 y Ley N° 31143) y estructurar las tres líneas de defensa, lo que an",
+        "objectives": [
+         {
+          "objectiveId": "obj-m1l4-10",
+          "statement": "Explicar las consecuencias del incumplimiento normativo: multas, remediación obligatoria y cancelación de la autorización SBS.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe describir el régimen sancionador aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "describir el régimen sancionador"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m1l4-11",
+          "statement": "Registrar un evento de pérdida operacional usando la taxonomía estándar de la SBS en un escenario simulado de ciberataque.",
+          "cognitiveOperation": "APPLY",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige apply porque el estudiante debe completar el registro del evento con la categoría correcta aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "completar el registro del evento con la categoría correcta"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l4-10"
+          ]
+         },
+         {
+          "objectiveId": "obj-m1l4-12",
+          "statement": "Evaluar la cultura de riesgo de una organización a partir de indicadores observables de-reporte de incidentes.",
+          "cognitiveOperation": "CRITIQUE",
+          "bloomLevel": "EVALUATE",
+          "bloomJustification": "Exige critique porque el estudiante debe emitir un juicio fundamentado sobre la cultura de riesgo aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "metacognitive",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "emitir un juicio fundamentado sobre la cultura de riesgo"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m1l4-11"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "moduleId": "module-2",
+      "title": "Módulo 2: Identificación, Medición y Monitoreo de Riesgos Operacionales",
+      "goal": "Al terminar este módulo el estudiante puede construir y mantener la matriz de riesgos con KRIs y escenarios de pérdida, capacidad que antes no tenía: pasar de la norma escrita a un sistema de medición operativo con indicadores mensuales.",
+      "prerequisiteModuleIds": [
+       "module-1"
+      ],
+      "lessons": [
+       {
+        "lessonId": "lesson-m2-1",
+        "moduleId": "module-2",
+        "title": "Lección 1: Fundamentos del riesgo — Identificación, Medición",
+        "goal": "El estudiante logrará los tres objetivos de la lección 1 del módulo 2, avanzando en: Al terminar este módulo el estudiante puede construir y mantener la matriz de riesgos con KRIs y escenarios de pérdida, capacidad que antes no tenía: pasar de la norma escrita a un",
+        "objectives": [
+         {
+          "objectiveId": "obj-m2l1-13",
+          "statement": "Construir una matriz de riesgos documentando probabilidad e impacto para los eventos de una fintech de pagos.",
+          "cognitiveOperation": "CONSTRUCT",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige construct porque el estudiante debe producir la matriz de riesgos conforme al reglamento aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "producir la matriz de riesgos conforme al reglamento"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m2l1-14",
+          "statement": "Explicar por qué la matriz de riesgos debe documentar la probabilidad e impacto de cada evento según la SBS.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe justificar la exigencia documental de la matriz aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "justificar la exigencia documental de la matriz"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l1-13"
+          ]
+         },
+         {
+          "objectiveId": "obj-m2l1-15",
+          "statement": "Analizar los KRIs de riesgo operacional y su frecuencia de revisión mensual por la alta dirección.",
+          "cognitiveOperation": "ANALYZE",
+          "bloomLevel": "ANALYZE",
+          "bloomJustification": "Exige analyze porque el estudiante debe examinar el rol de los KRIs en el monitoreo aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "examinar el rol de los KRIs en el monitoreo"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l1-14"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m2-2",
+        "moduleId": "module-2",
+        "title": "Lección 2: Aplicación práctica del riesgo — Identificación, Medición",
+        "goal": "El estudiante logrará los tres objetivos de la lección 2 del módulo 2, avanzando en: Al terminar este módulo el estudiante puede construir y mantener la matriz de riesgos con KRIs y escenarios de pérdida, capacidad que antes no tenía: pasar de la norma escrita a un",
+        "objectives": [
+         {
+          "objectiveId": "obj-m2l2-16",
+          "statement": "Describir el contenido mínimo del apetito de riesgo que el directorio debe aprobar y revisar al menos una vez al año.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe detallar el contenido del apetito de riesgo aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "detallar el contenido del apetito de riesgo"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m2l2-17",
+          "statement": "Diseñar indicadores clave de riesgo (KRIs) para el riesgo de fraude externo en pagos QR interoperables Yape-Plin.",
+          "cognitiveOperation": "IMPLEMENT",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige implement porque el estudiante debe formular KRIs accionables para un caso peruano aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "formular KRIs accionables para un caso peruano"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l2-16"
+          ]
+         },
+         {
+          "objectiveId": "obj-m2l2-18",
+          "statement": "Validar que un apetito de riesgo propuesto sea coherente con la estrategia y el tamaño de una fintech en supervisión.",
+          "cognitiveOperation": "VALIDATE",
+          "bloomLevel": "EVALUATE",
+          "bloomJustification": "Exige validate porque el estudiante debe verificar la coherencia estratégica del apetito aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "verificar la coherencia estratégica del apetito"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l2-17"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m2-3",
+        "moduleId": "module-2",
+        "title": "Lección 3: Análisis y medición del riesgo — Identificación, Medición",
+        "goal": "El estudiante logrará los tres objetivos de la lección 3 del módulo 2, avanzando en: Al terminar este módulo el estudiante puede construir y mantener la matriz de riesgos con KRIs y escenarios de pérdida, capacidad que antes no tenía: pasar de la norma escrita a un",
+        "objectives": [
+         {
+          "objectiveId": "obj-m2l3-19",
+          "statement": "Identificar los datos que la SBS exige reportar periódicamente a las fintechs bajo régimen de supervisión.",
+          "cognitiveOperation": "RECALL",
+          "bloomLevel": "REMEMBER",
+          "bloomJustification": "Exige recall porque el estudiante debe recordar las obligaciones de reporte periódico aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "factual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "recordar las obligaciones de reporte periódico"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m2l3-20",
+          "statement": "Diferenciar la probabilidad y el impacto como dimensiones de la matriz y su escala de calificación.",
+          "cognitiveOperation": "DIFFERENTIATE",
+          "bloomLevel": "ANALYZE",
+          "bloomJustification": "Exige differentiate porque el estudiante debe distinguir las dimensiones de la matriz aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "distinguir las dimensiones de la matriz"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l3-19"
+          ]
+         },
+         {
+          "objectiveId": "obj-m2l3-21",
+          "statement": "Diseñar un tablero de monitoreo mensual de KRIs para la alta dirección de una fintech peruana.",
+          "cognitiveOperation": "DESIGN",
+          "bloomLevel": "CREATE",
+          "bloomJustification": "Exige design porque el estudiante debe crear un tablero de monitoreo propio aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": false,
+           "assessmentIntent": "crear un tablero de monitoreo propio"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l3-20"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m2-4",
+        "moduleId": "module-2",
+        "title": "Lección 4: Evaluación integradora del riesgo — Identificación, Medición",
+        "goal": "El estudiante logrará los tres objetivos de la lección 4 del módulo 2, avanzando en: Al terminar este módulo el estudiante puede construir y mantener la matriz de riesgos con KRIs y escenarios de pérdida, capacidad que antes no tenía: pasar de la norma escrita a un",
+        "objectives": [
+         {
+          "objectiveId": "obj-m2l4-22",
+          "statement": "Calcular la priorización de remediación de brechas usando probabilidad e impacto de la matriz de riesgos.",
+          "cognitiveOperation": "APPLY",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige apply porque el estudiante debe priorizar brechas con criterio de riesgo aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "priorizar brechas con criterio de riesgo"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m2l4-23",
+          "statement": "Explicar cómo los escenarios de pérdida cuantifican exposiciones severas más allá de la matriz cualitativa.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe exponer el valor de los escenarios de pérdida aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "exponer el valor de los escenarios de pérdida"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l4-22"
+          ]
+         },
+         {
+          "objectiveId": "obj-m2l4-24",
+          "statement": "Juzgar la suficiencia de la medición de riesgos de una fintech a partir de su matriz y sus escenarios documentados.",
+          "cognitiveOperation": "JUDGE",
+          "bloomLevel": "EVALUATE",
+          "bloomJustification": "Exige judge porque el estudiante debe emitir un juicio sobre la suficiencia de la medición aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "metacognitive",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "emitir un juicio sobre la suficiencia de la medición"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m2l4-23"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "moduleId": "module-3",
+      "title": "Módulo 3: Gobierno, Continuidad del Negocio y Reporte Regulatorio",
+      "goal": "Al terminar este módulo el estudiante puede gobernar el programa completo: apetito aprobado por el directorio, PCN probado anualmente y expediente de reporte SBS listo para inspección, lo que antes no podía: sostener el sistema en el tiempo con evidencia auditable.",
+      "prerequisiteModuleIds": [
+       "module-1",
+       "module-2"
+      ],
+      "lessons": [
+       {
+        "lessonId": "lesson-m3-1",
+        "moduleId": "module-3",
+        "title": "Lección 1: Fundamentos del riesgo — Gobierno, Continuidad del Negocio",
+        "goal": "El estudiante logrará los tres objetivos de la lección 1 del módulo 3, avanzando en: Al terminar este módulo el estudiante puede gobernar el programa completo: apetito aprobado por el directorio, PCN probado anualmente y expediente de reporte SBS listo para inspecc",
+        "objectives": [
+         {
+          "objectiveId": "obj-m3l1-25",
+          "statement": "Explicar el flujo de aprobación del apetito de riesgo desde la propuesta hasta la aprobación del directorio.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe describir el flujo de aprobación del apetito aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "describir el flujo de aprobación del apetito"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m3l1-26",
+          "statement": "Implementar la revisión anual obligatoria del apetito de riesgo con evidencia documental de la sesión de directorio.",
+          "cognitiveOperation": "IMPLEMENT",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige implement porque el estudiante debe ejecutar la revisión anual documentada aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "ejecutar la revisión anual documentada"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l1-25"
+          ]
+         },
+         {
+          "objectiveId": "obj-m3l1-27",
+          "statement": "Atribuir responsabilidades de riesgo a cada línea de defensa en un incidente de fraude interno documentado.",
+          "cognitiveOperation": "ATTRIBUTEM",
+          "bloomLevel": "ANALYZE",
+          "bloomJustification": "Exige attributem porque el estudiante debe asignar responsabilidades por línea de defensa aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "asignar responsabilidades por línea de defensa"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l1-26"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m3-2",
+        "moduleId": "module-3",
+        "title": "Lección 2: Aplicación práctica del riesgo — Gobierno, Continuidad del Negocio",
+        "goal": "El estudiante logrará los tres objetivos de la lección 2 del módulo 3, avanzando en: Al terminar este módulo el estudiante puede gobernar el programa completo: apetito aprobado por el directorio, PCN probado anualmente y expediente de reporte SBS listo para inspecc",
+        "objectives": [
+         {
+          "objectiveId": "obj-m3l2-28",
+          "statement": "Reconocer los componentes obligatorios del plan de continuidad del negocio (PCN) bajo el marco de la SBS.",
+          "cognitiveOperation": "RECALL",
+          "bloomLevel": "REMEMBER",
+          "bloomJustification": "Exige recall porque el estudiante debe identificar los componentes del PCN aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "factual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "identificar los componentes del PCN"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m3l2-29",
+          "statement": "Ejecutar un ejercicio de simulación anual del plan de continuidad del negocio y documentar las lecciones aprendidas.",
+          "cognitiveOperation": "EXECUTE",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige execute porque el estudiante debe llevar a cabo la prueba anual del PCN aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "llevar a cabo la prueba anual del PCN"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l2-28"
+          ]
+         },
+         {
+          "objectiveId": "obj-m3l2-30",
+          "statement": "Redactar la sección de estrategias de recuperación (RTO/RPO) de un PCN para una plataforma de pagos crítica.",
+          "cognitiveOperation": "AUTHOR",
+          "bloomLevel": "CREATE",
+          "bloomJustification": "Exige author porque el estudiante debe escribir las estrategias RTO/RPO del PCN aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": false,
+           "assessmentIntent": "escribir las estrategias RTO/RPO del PCN"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l2-29"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m3-3",
+        "moduleId": "module-3",
+        "title": "Lección 3: Análisis y medición del riesgo — Gobierno, Continuidad del Negocio",
+        "goal": "El estudiante logrará los tres objetivos de la lección 3 del módulo 3, avanzando en: Al terminar este módulo el estudiante puede gobernar el programa completo: apetito aprobado por el directorio, PCN probado anualmente y expediente de reporte SBS listo para inspecc",
+        "objectives": [
+         {
+          "objectiveId": "obj-m3l3-31",
+          "statement": "Describir el contenido de los reportes periódicos que las fintechs supervisadas presentan a la SBS.",
+          "cognitiveOperation": "EXPLAIN",
+          "bloomLevel": "UNDERSTAND",
+          "bloomJustification": "Exige explain porque el estudiante debe detallar el contenido de los reportes periódicos aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "detallar el contenido de los reportes periódicos"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m3l3-32",
+          "statement": "Examinar cómo el riesgo de ciberataques domina las estadísticas de incidentes del sistema financiero peruano.",
+          "cognitiveOperation": "EXAMINE",
+          "bloomLevel": "ANALYZE",
+          "bloomJustification": "Exige examine porque el estudiante debe analizar las estadísticas de incidentes aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "analizar las estadísticas de incidentes"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l3-31"
+          ]
+         },
+         {
+          "objectiveId": "obj-m3l3-33",
+          "statement": "Recomendar mejoras al programa de capacitación continua del personal para reducir el fraude interno.",
+          "cognitiveOperation": "RECOMMEND",
+          "bloomLevel": "EVALUATE",
+          "bloomJustification": "Exige recommend porque el estudiante debe proponer mejoras basadas en evidencia aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "metacognitive",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "proponer mejoras basadas en evidencia"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l3-32"
+          ]
+         }
+        ]
+       },
+       {
+        "lessonId": "lesson-m3-4",
+        "moduleId": "module-3",
+        "title": "Lección 4: Evaluación integradora del riesgo — Gobierno, Continuidad del Negocio",
+        "goal": "El estudiante logrará los tres objetivos de la lección 4 del módulo 3, avanzando en: Al terminar este módulo el estudiante puede gobernar el programa completo: apetito aprobado por el directorio, PCN probado anualmente y expediente de reporte SBS listo para inspecc",
+        "objectives": [
+         {
+          "objectiveId": "obj-m3l4-34",
+          "statement": "Compilar la matriz de riesgos, el apetito aprobado y el PCN en un expediente de cumplimiento auditable ante la SBS.",
+          "cognitiveOperation": "COMPILE",
+          "bloomLevel": "APPLY",
+          "bloomJustification": "Exige compile porque el estudiante debe integrar el expediente de cumplimiento completo aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "procedural",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": true,
+           "assessmentIntent": "integrar el expediente de cumplimiento completo"
+          },
+          "prerequisiteObjectiveIds": []
+         },
+         {
+          "objectiveId": "obj-m3l4-35",
+          "statement": "Valorar la preparación global de una fintech para una inspección SBS a partir de su documentación de riesgos.",
+          "cognitiveOperation": "APPRAISE",
+          "bloomLevel": "EVALUATE",
+          "bloomJustification": "Exige appraise porque el estudiante debe valorar la preparación para inspección aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "conceptual",
+          "assessability": {
+           "strategy": "mcq",
+           "mcqFeasible": true,
+           "assessmentIntent": "valorar la preparación para inspección"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l4-34"
+          ]
+         },
+         {
+          "objectiveId": "obj-m3l4-36",
+          "statement": "Componer un informe ejecutivo para el directorio que resuma el estado del sistema de gestión de riesgos y las brechas pendientes.",
+          "cognitiveOperation": "COMPOSE",
+          "bloomLevel": "CREATE",
+          "bloomJustification": "Exige compose porque el estudiante debe redactar el informe ejecutivo de cierre aplicando criterios regulatorios concretos, no solo reconocerlos.",
+          "knowledgeType": "metacognitive",
+          "assessability": {
+           "strategy": "short_answer",
+           "mcqFeasible": false,
+           "assessmentIntent": "redactar el informe ejecutivo de cierre"
+          },
+          "prerequisiteObjectiveIds": [
+           "obj-m3l4-35"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "marker": "strict premium course quality evaluator",
+   "response": {
+    "overallScore": 95,
+    "decision": "PREMIUM_READY",
+    "dimensions": {
+     "factuality": 96,
+     "pedagogy": 95,
+     "depth": 93,
+     "alignment": 96,
+     "practicalValue": 95,
+     "assessmentQuality": 94,
+     "originality": 92,
+     "clarity": 95,
+     "localization": 96
+    },
+    "criticalFailures": [],
+    "warnings": [
+     "El contenido podría profundizar en escenarios cuantitativos de pérdida operacional."
+    ],
+    "improvements": [
+     "Añadir un caso numérico de cálculo de capital por riesgo operacional."
+    ]
+   }
+  }
+ ]
+}

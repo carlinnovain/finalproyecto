@@ -1,0 +1,744 @@
+{
+ "obj-m1l2-05": {
+  "taskPrompt": "Una billetera digital peruana recibe un reporte de intento de fraude externo: un atacante fingió ser soporte y pidió el código MFA a un cliente de pagos QR. Aplica la definición de riesgo operacional de la SBS al caso e indica cómo debe registrarse el evento.",
+  "referenceAnswer": "El evento califica como fraude externo según la taxonomía SBS, porque la intención del atacante es dolosa y el origen es externo al personal de la entidad. El registro debe consignar categoría fraude externo, pérdida evitada por el monto intentado, el control que lo detectó (autenticación multifactor) y la evidencia del incidente, sin pérdida real porque el MFA bloqueó la operación.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Clasifica el evento como fraude externo citando la intención dolosa del atacante externo",
+    "weight": 0.35,
+    "evidenceIndicators": [
+     "fraude externo",
+     "intención dolosa",
+     "atacante externo"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Indica la pérdida evitada y el monto intentado como campos del registro",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "pérdida evitada",
+     "monto intentado"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Identifica el control que detectó el evento (autenticación multifactor)",
+    "weight": 0.2,
+    "evidenceIndicators": [
+     "autenticación multifactor",
+     "MFA",
+     "control detectado"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Menciona la ausencia de pérdida real por el bloqueo del control",
+    "weight": 0.2,
+    "evidenceIndicators": [
+     "sin pérdida real",
+     "pérdida real cero",
+     "bloqueó"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "fraude externo",
+   "intención dolosa",
+   "atacante externo",
+   "pérdida evitada",
+   "monto intentado",
+   "autenticación multifactor"
+  ]
+ },
+ "obj-m1l2-06": {
+  "taskPrompt": "Dado el siguiente escenario: una fintech pregunta por qué la matriz de riesgos debe documentar probabilidad e impacto de cada evento y no solo uno. Con los criterios reglamentarios de la Resolución SBS N° 383-2015, compara ambas alternativas (una dimensión versus dos dimensiones) y justifica por qué la exigencia completa es la correcta.",
+  "referenceAnswer": "La Resolución SBS N° 383-2015 exige que la matriz documente la probabilidad e impacto de cada evento porque ambas dimensiones sustentan la priorización de la remediación y el apetito: un evento crónico de impacto moderado y uno raro de impacto severo requieren planes distintos, y registrar solo una dimensión haría indistinguibles riesgos asimétricos.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Cita la exigencia reglamentaria de documentar probabilidad e impacto",
+    "weight": 0.4,
+    "evidenceIndicators": [
+     "probabilidad e impacto",
+     "Resolución SBS",
+     "383-2015"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Explica que ambas dimensiones sustentan la priorización y el apetito",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "priorización",
+     "apetito",
+     "remediación"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Ilustra con el contraste entre evento crónico y evento severo",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "crónico",
+     "severo",
+     "asimétrico"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "probabilidad e impacto",
+   "Resolución SBS",
+   "383-2015",
+   "priorización",
+   "apetito",
+   "remediación"
+  ]
+ },
+ "obj-m1l3-09": {
+  "taskPrompt": "Una fintech presenta matriz con anclas actualizada, KRIs calibrados y escenarios sin recalibrar desde hace dos años. Juzga la suficiencia de esa medición con las tres pruebas (cobertura, calibración, acción).",
+  "referenceAnswer": "La medición es insuficiente: falla la prueba de calibración. Aunque la cobertura por categoría existe y el tablero muestra KRIs accionables, los escenarios desactualizados significan que los supuestos de frecuencia y severidad no reflejan la serie histórica, y por tanto el límite cuantitativo del apetito carece de fundamento vigente; la cadena de medición se rompe por su eslabón más débil.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Declara la medición insuficiente por fallo de calibración",
+    "weight": 0.35,
+    "evidenceIndicators": [
+     "insuficiente",
+     "calibración",
+     "fallo"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Aplica las tres pruebas: cobertura, calibración y acción",
+    "weight": 0.35,
+    "evidenceIndicators": [
+     "cobertura",
+     "calibración",
+     "acción"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Vincula la recalibración con el fundamento del límite del apetito",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "apetito",
+     "límite",
+     "supuestos"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "insuficiente",
+   "calibración",
+   "fallo",
+   "cobertura",
+   "calibración",
+   "acción"
+  ]
+ },
+ "obj-m1l4-12": {
+  "taskPrompt": "Dado el siguiente escenario: dos equipos con encuestas idénticas, donde el equipo A reporta 8.4 near-miss por colaborador con escalado en 47 minutos y el equipo B reporta 0.3 con escalado semanal. Con los criterios de conductas observables, compara el desempeño de ambos equipos sopesando el trade-off entre reporte activo frente al silencio, y justifica por qué la cultura de riesgo no se mide por percepción.",
+  "referenceAnswer": "El equipo A tiene mejor cultura de riesgo. Las conductas observables (tasa de near-miss reportado por colaborador y tiempo medio de escalado) muestran que A reporta 28 veces más y escala en minutos: la cultura de riesgo se mide por conductas de reporte y velocidad de escalado, no por encuestas de percepción, que miden cortesía; el subreporte de B esconde incidentes potenciales.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Concluye que el equipo A tiene mejor cultura de riesgo",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "equipo A",
+     "mejor cultura"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Justifica con la tasa de near-miss por colaborador",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "near-miss",
+     "8.4",
+     "reportados"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Justifica con el tiempo medio de escalado",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "47 minutos",
+     "escalado"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Descarta las encuestas de percepción como métrica de cultura",
+    "weight": 0.2,
+    "evidenceIndicators": [
+     "encuestas",
+     "percepción",
+     "no miden"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "equipo A",
+   "mejor cultura",
+   "near-miss",
+   "8.4",
+   "reportados",
+   "47 minutos"
+  ]
+ },
+ "obj-m2l1-13": {
+  "taskPrompt": "La gerencia de una billetera con 47 eventos atómicos identificados debe montar su matriz. Describe la estructura de matriz que implementarías y la versión que presentarías al directorio.",
+  "referenceAnswer": "Implementaría filas por evento atómico agrupadas por categoría SBS, con siete columnas: identificador, descripción, categoría, probabilidad con ancla, impacto con ancla, dueño de primera línea y controles con estado. Para el directorio prepararía la versión top 15 por exposición, con el detalle completo reservado a la segunda línea, de modo que ambas audiencias consuman la misma fuente de datos.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Propone filas por evento atómico agrupadas por categoría SBS",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "evento atómico",
+     "categoría SBS"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Incluye calificación con anclas de probabilidad e impacto",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "anclas",
+     "probabilidad",
+     "impacto"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Asigna dueño de primera línea y controles con estado",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "dueño",
+     "primera línea",
+     "estado"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Define la versión de directorio top 15 por exposición",
+    "weight": 0.2,
+    "evidenceIndicators": [
+     "top 15",
+     "directorios",
+     "exposición"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "evento atómico",
+   "categoría SBS",
+   "anclas",
+   "probabilidad",
+   "impacto",
+   "dueño"
+  ]
+ },
+ "obj-m2l2-18": {
+  "taskPrompt": "Dado el siguiente escenario: una fintech propone 6 límites de apetito, pero 2 carecen de fuente de datos vigente (telemetría prometida a futuro). Con los criterios de coherencia con la operación real, compara las alternativas (aprobar los 6 tal cual versus aprobar 4 y condicionar 2) y justifica por qué opción es la gobernable.",
+  "referenceAnswer": "No es coherente aprobar los 6 tal cual: un límite sin fuente de datos vigente no es medible ni exigible, así que su incumplimiento no puede detectarse a tiempo. Lo coherente con la operación es aprobar los 4 límites con fuente vigente y dejar los otros 2 como propuesta condicionada a la implementación de la telemetría, con revisión al cerrar el hito.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Rechaza aprobar los 6 límites tal cual",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "no aprobar",
+     "6 límites",
+     "rechaza"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Argumenta que un límite sin datos no es medible ni exigible",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "no medible",
+     "fuente de datos",
+     "incumplimiento"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Propone aprobar 4 y condicionar 2 a la telemetría",
+    "weight": 0.4,
+    "evidenceIndicators": [
+     "4 límites",
+     "condicionada",
+     "telemetría"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "no aprobar",
+   "6 límites",
+   "rechaza",
+   "no medible",
+   "fuente de datos",
+   "incumplimiento"
+  ]
+ },
+ "obj-m2l3-21": {
+  "taskPrompt": "Dado el siguiente escenario: la alta dirección de una fintech peruana necesita el tablero mensual de KRIs y el equipo debate entre 60 métricas sin jerarquía, 10 KRIs con semáforo y tendencia, o solo semáforos sin decisiones. Con los criterios de decisión en sesión y anticipación del deterioro, compara cada opción sopesando el trade-off entre completitud de datos y capacidad de decisión, y justifica por qué diseño elegirías.",
+  "referenceAnswer": "Incluiría entre 8 y 12 KRIs con semáforo cubriendo las tres capas del riesgo (prevención, detección, respuesta); por ejemplo, intentos de fraude por cada 10.000 transacciones con meta 2.0 y alerta 1.4, tiempo medio de detección con meta 60 minutos, y porcentaje de reclamos resueltos en menos de 72 horas con meta 90 por ciento. Presentaría cada KRI con valor, meta y la tendencia de los últimos tres meses, más un bloque de decisiones requeridas para cerrar la sesión con acciones concretas.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Define entre 8 y 12 KRIs con semáforo por capas del riesgo",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "8",
+     "12",
+     "KRIs",
+     "semáforo"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Especifica metas y umbrales numéricos de los indicadores",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "meta 2.0",
+     "alerta 1.4",
+     "60 minutos",
+     "90"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Incluye la tendencia de tres meses por KRI",
+    "weight": 0.2,
+    "evidenceIndicators": [
+     "tendencia",
+     "tres meses"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Añade el bloque de decisiones requeridas",
+    "weight": 0.2,
+    "evidenceIndicators": [
+     "decisiones requeridas",
+     "acciones"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "8",
+   "12",
+   "KRIs",
+   "semáforo",
+   "meta 2.0",
+   "alerta 1.4"
+  ]
+ },
+ "obj-m2l4-24": {
+  "taskPrompt": "Dado el siguiente escenario: una fintech tiene KRIs calibrados y escenarios recalibrados, pero la matriz de riesgos aún se califica con juicio libre, sin anclas documentadas. Con los criterios de la cadena de medición y su eslabón más débil, compara las dos alternativas de matriz (anclada y libre), sopesa el trade-off entre precisión de los KRIs y reproducibilidad de la base, valora la suficiencia del sistema y justifica por qué no puede declararse alta.",
+  "referenceAnswer": "La medición no puede declararse alta: la cadena eventos, matriz, KRIs, escenarios y apetito se rompe por la matriz sin anclas, que es el eslabón más débil. KRIs y escenarios sofisticados sobre una base calificada con juicio libre miden con precisión una base irreproducible; la calificación honesta es media, y el plan de mejora debe atacar el anclaje de la matriz antes que invertir en más herramientas de visualización.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Declara que la medición no puede calificarse alta",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "no",
+     "alta",
+     "media"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Aplica el criterio de eslabón más débil a la matriz sin anclas",
+    "weight": 0.4,
+    "evidenceIndicators": [
+     "eslabón",
+     "anclas",
+     "matriz"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Dirige el plan de mejora al anclaje y no a más visualización",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "plan de mejora",
+     "anclaje",
+     "visualización"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "no",
+   "alta",
+   "media",
+   "eslabón",
+   "anclas",
+   "matriz"
+  ]
+ },
+ "obj-m3l1-27": {
+  "taskPrompt": "Tras un fraude interno, el análisis muestra: control de acceso degradado 45 días sin alerta, detección del SOC en minutos y reporte inmediato. Atribuye responsabilidades por líneas de defensa y recomienda la remediación.",
+  "referenceAnswer": "La atribución corresponde al eslabón de monitoreo de la eficacia de los controles: el control de acceso estuvo degradado 45 días sin que la alerta de degradación existiera, lo que es responsabilidad compartida entre la primera línea (dueña del control) y la segunda (que mide y desafía la eficacia). La remediación es automatizar la alerta de degradación de controles; sancionar al equipo que reportó garantizaría el subreporte del próximo incidente.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Identifica el eslabón fallido: alerta de degradación del control",
+    "weight": 0.4,
+    "evidenceIndicators": [
+     "eslabón",
+     "degradación",
+     "45 días"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Atribuye a primera y segunda línea sin buscar culpable individual",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "primera línea",
+     "segunda línea",
+     "responsabilidad"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Recomienda automatizar la alerta y no sancionar el reporte",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "automatizar",
+     "alerta",
+     "no sancionar"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "eslabón",
+   "degradación",
+   "45 días",
+   "primera línea",
+   "segunda línea",
+   "responsabilidad"
+  ]
+ },
+ "obj-m3l2-29": {
+  "taskPrompt": "El ejercicio anual de simulación midió: failover manual al proveedor secundario de SMS OTP en 11 minutos totales, de los cuales 6 fueron la aprobación manual, con RPO cero. Documenta el resultado y el plan de mejora del PCN.",
+  "referenceAnswer": "El ejercicio cumple el RTO declarado de 15 minutos con margen, pero la métrica de descomposición revela que la aprobación manual consume 6 de los 11 minutos. Documento: RTO efectivo 11 minutos, RPO cero, lección identificada (la aprobación manual es el cuello de botella). Plan de mejora: implementar failover automático con salvaguardas contra activación indebida, con hito trimestral y actualización del PCN en la próxima revisión.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Documenta RTO efectivo 11 minutos y RPO cero",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "11 minutos",
+     "RTO",
+     "RPO cero"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Identifica la lección: la aprobación manual consume 6 minutos",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "6 minutos",
+     "aprobación manual",
+     "cuello"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Propone failover automático con salvaguardas e hito",
+    "weight": 0.4,
+    "evidenceIndicators": [
+     "failover automático",
+     "salvaguardas",
+     "hito"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "11 minutos",
+   "RTO",
+   "RPO cero",
+   "6 minutos",
+   "aprobación manual",
+   "cuello"
+  ]
+ },
+ "obj-m3l2-30": {
+  "taskPrompt": "Dado el siguiente escenario: el servicio de transferencias de una fintech, cuya indisponibilidad de 4 horas cuesta PEN 220.000, evalúa tres estrategias de recuperación: activo-activo por PEN 380.000 al año, réplica caliente por PEN 95.000 con RTO de hasta 60 minutos, y frío por PEN 12.000 con RTO de 24 a 72 horas. Con los criterios de costo anual contra exposición y proporcionalidad al servicio crítico, compara las tres alternativas, reconoce el trade-off y justifica tu recomendación.",
+  "referenceAnswer": "Recomiendo la réplica caliente. Criterios: costo anual contra exposición (95.000 es menor que la pérdida de un solo incidente de 220.000, mientras que activo-activo paga 380.000 al año por evitar 220.000) y proporcionalidad al servicio crítico (el RTO de hasta 60 minutos cabe en el objetivo de 2 horas del servicio; el frío de 24-72 horas lo viola). La réplica caliente es peor que activo-activo en disponibilidad, pero ese criterio no compensa el sobrecosto para este escenario.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Recomienda la réplica caliente",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "réplica caliente",
+     "recomiendo"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Compara costo anual contra exposición con cifras",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "95.000",
+     "220.000",
+     "380.000"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Aplica la proporcionalidad del RTO al servicio crítico",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "RTO",
+     "60 minutos",
+     "2 horas"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Admite el trade-off frente al activo-activo",
+    "weight": 0.15,
+    "evidenceIndicators": [
+     "peor",
+     "activo-activo",
+     "trade-off"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "réplica caliente",
+   "recomiendo",
+   "95.000",
+   "220.000",
+   "380.000",
+   "RTO"
+  ]
+ },
+ "obj-m3l3-33": {
+  "taskPrompt": "Dado el siguiente escenario: la fintech A organiza su expediente por año y tarda 9 días por solicitud documental; la fintech B lo organiza por obligación con norma, artefacto, evidencia y dueño, y tarda 36 horas. Con los criterios de expediente navegable y meta de 48 horas, compara la preparación de ambas entidades sopesando el trade-off entre volumen de archivos y navegabilidad, y justifica tu valoración.",
+  "referenceAnswer": "La fintech B está mejor preparada: el expediente por obligación replica la lógica del inspector (entra por la norma y encuentra artefacto y evidencia), y su tiempo de respuesta de 36 horas está dentro de la meta verificable de 48 horas. La fintech A, con carpetas por año, obliga a reconstruir la lógica y su respuesta de 9 días evidencia un expediente no navegable; la preparación se mide en tiempo de respuesta por solicitud, no en volumen de archivos.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Concluye que B está mejor preparada",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "B",
+     "mejor preparada"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Justifica con la lógica del expediente por obligación",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "por obligación",
+     "norma",
+     "evidencia"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Contrasta los tiempos 36 horas vs 9 días contra la meta de 48",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "36 horas",
+     "9 días",
+     "48"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Establece el tiempo de respuesta como métrica de preparación",
+    "weight": 0.15,
+    "evidenceIndicators": [
+     "tiempo de respuesta",
+     "métrica"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "B",
+   "mejor preparada",
+   "por obligación",
+   "norma",
+   "evidencia",
+   "36 horas"
+  ]
+ },
+ "obj-m3l4-34": {
+  "taskPrompt": "Debes compilar el expediente de cumplimiento de una fintech. Explica qué enfoque elegirías (vivo por obligación vs proyecto pre-inspección) y qué verificación automatizada implementarías para mantenerlo auditable.",
+  "referenceAnswer": "Elegiría el expediente vivo organizado por obligación, con una carpeta por obligación conteniendo norma, artefacto, evidencia y dueño, actualizado al momento de usar. La verificación automatizada sería una revisión trimestral de completitud que detecte carpetas desactualizadas o con evidencia vencida antes que el inspector; auditable significa completo, trazable y versionado al momento de cualquier solicitud, y el expediente-proyecto caduca al día siguiente de armarse.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Elige el expediente vivo por obligación",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "expediente vivo",
+     "por obligación"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Describe el contenido: norma, artefacto, evidencia y dueño",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "norma",
+     "artefacto",
+     "evidencia",
+     "dueño"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Implementa revisión trimestral automatizada de completitud",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "revisión trimestral",
+     "automatizada",
+     "completitud"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Justifica con completo, trazable y versionado",
+    "weight": 0.15,
+    "evidenceIndicators": [
+     "completo",
+     "trazable",
+     "versionado"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "expediente vivo",
+   "por obligación",
+   "norma",
+   "artefacto",
+   "evidencia",
+   "dueño"
+  ]
+ },
+ "obj-m3l4-35": {
+  "taskPrompt": "Dado el siguiente escenario: una fintech presenta expediente 36 de 38 obligaciones completas (2 con plan), gobierno alto, medición media con escenarios en recalibración, PCN probado con RTO de 11 minutos y respuesta documental en 36 horas. Con los criterios de las cinco dimensiones y las puertas bloqueantes, compara lo logrado frente a lo pendiente, valora la preparación global sopesando el trade-off entre imagen y honestidad, y justifica tu calificación.",
+  "referenceAnswer": "La preparación es alta con reservas documentadas. Las puertas (expediente y gobierno) pasan: 36 de 38 con plan vigente en las restantes y actas de apetito al día. Las dimensiones de medición y respuesta son medias y altas respectivamente; la valoración honesta declara las reservas (2 obligaciones con plan, escenarios en recalibración) de forma explícita, porque la autoevaluación veraz protege ante la inspección mientras la inflada sanciona.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Califica la preparación como alta con reservas explícitas",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "alta",
+     "reservas"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Verifica las puertas: expediente y gobierno",
+    "weight": 0.3,
+    "evidenceIndicators": [
+     "puertas",
+     "expediente",
+     "gobierno"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Declara las reservas: 2 obligaciones y recalibración",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "2 obligaciones",
+     "recalibración",
+     "plan"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Argumenta la honestidad de la autoevaluación",
+    "weight": 0.15,
+    "evidenceIndicators": [
+     "veraz",
+     "honestidad",
+     "inflada"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "alta",
+   "reservas",
+   "puertas",
+   "expediente",
+   "gobierno",
+   "2 obligaciones"
+  ]
+ },
+ "obj-m3l4-36": {
+  "taskPrompt": "Dado el siguiente escenario: el directorio de una fintech espera el informe ejecutivo de cierre anual y el equipo debate entre un informe de 20 páginas con todo el tablero, una página con semáforo y tendencias, o solo semáforos sin decisiones. Con los criterios de decisión en sesión y la función de interpretar y pedir, compara las tres alternativas sopesando el trade-off entre exhaustividad documental y eficacia decisoria, y justifica qué esquema presentarías y por qué.",
+  "referenceAnswer": "El informe cabe en una página e incluye: el semáforo de los límites del apetito con tendencia de tres meses, los tres riesgos principales con su plan de remediación, el estado del PCN con el RTO efectivo del último ejercicio, y cierra con dos o tres decisiones concretas pedidas al directorio con plazo y responsable propuesto. El informe interpreta, prioriza y pide; no repite el tablero operativo, porque el informe-resumen de 20 páginas deja de leerse y las decisiones se toman fuera de sesión.",
+  "atomicCriteria": [
+   {
+    "criterionId": "c1",
+    "description": "Estructura una página: semáforo, riesgos, PCN y decisiones",
+    "weight": 0.35,
+    "evidenceIndicators": [
+     "una página",
+     "semáforo",
+     "riesgos",
+     "PCN"
+    ]
+   },
+   {
+    "criterionId": "c2",
+    "description": "Incluye la tendencia de los límites del apetito",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "tendencia",
+     "apetito"
+    ]
+   },
+   {
+    "criterionId": "c3",
+    "description": "Cierra con 2-3 decisiones con plazo y responsable",
+    "weight": 0.25,
+    "evidenceIndicators": [
+     "decisiones",
+     "plazo",
+     "responsable"
+    ]
+   },
+   {
+    "criterionId": "c4",
+    "description": "Distingue interpretar y pedir de repetir el tablero",
+    "weight": 0.15,
+    "evidenceIndicators": [
+     "interpreta",
+     "no repite",
+     "tablero"
+    ]
+   }
+  ],
+  "expectedEvidence": [
+   "una página",
+   "semáforo",
+   "riesgos",
+   "PCN",
+   "tendencia",
+   "apetito"
+  ]
+ }
+}

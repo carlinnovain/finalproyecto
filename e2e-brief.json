@@ -1,0 +1,14 @@
+{
+  "title": "Gestión de Riesgos y Cumplimiento Normativo para Fintechs Peruanas",
+  "level": "Intermedio",
+  "audience": "profesionales de cumplimiento y gestión de riesgos en fintechs peruanas",
+  "locale": "es",
+  "country": "pe",
+  "commercialObjective": "Implementar un programa de gestión de riesgos operativos que cumpla la Resolución SBS N° 383-2015 para una fintech peruana en régimen de supervisión, incluyendo la matriz de riesgos, el apetito aprobado por el directorio y el plan de continuidad del negocio.",
+  "premiumLevel": "Premium",
+  "mode": "Premium",
+  "objective": "Capacitar al equipo de cumplimiento y riesgo de una fintech peruana para diseñar, documentar y sostener un sistema de gestión de riesgos alineado con la regulación de la SBS y las mejores prácticas del sector.",
+  "moduleSelectionMode": "MANUAL",
+  "manualModuleCount": 3,
+  "pricing": { "amount": 149, "currency": "PEN", "country": "PE" }
+}
